@@ -294,6 +294,9 @@ router.post('/complete/:enrollmentId', requireLogin, async (req, res) => {
       adjustedSkills[d] = Math.min(5, (adjustedSkills[d] || 0) + domainBumps[d]);
     }
 
+    user.currentSkills = adjustedSkills;
+    await user.save();
+
     const { domainScores, targetProfile, skillGaps } = analyzeSkillGaps({
       designation: user.designation,
       currentSkills: adjustedSkills,
