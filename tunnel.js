@@ -11,7 +11,7 @@ if (!fs.existsSync(exePath)) {
   process.exit(1);
 }
 
-const child = spawn(exePath, ['tunnel', '--url', 'http://localhost:4000'], {
+const child = spawn(exePath, ['tunnel', '--url', 'http://127.0.0.1:4000'], {
   stdio: ['ignore', 'pipe', 'pipe']
 });
 
