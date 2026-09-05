@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { pageTitle: 'Sign In — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('../partials/navbar') %>
+
+  <main class="auth-page-wrapper">
+    <div class="auth-card-420">
+      <!-- Ashoka Emblem SVG at Top -->
+      <div class="auth-card-header">
+        <svg class="auth-emblem-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" stroke="#1B2A4A" stroke-width="4"/>
+          <circle cx="50" cy="50" r="38" stroke="#F4A300" stroke-width="2" stroke-dasharray="3 2"/>
+          <circle cx="50" cy="50" r="14" fill="#1B2A4A"/>
+          <circle cx="50" cy="50" r="5" fill="#FF6B35"/>
+          <g stroke="#1B2A4A" stroke-width="2" stroke-linecap="round">
+            <line x1="50" y1="12" x2="50" y2="36"/>
+            <line x1="50" y1="64" x2="50" y2="88"/>
+            <line x1="12" y1="50" x2="36" y2="50"/>
+            <line x1="64" y1="50" x2="88" y2="50"/>
+            <line x1="23" y1="23" x2="40" y2="40"/>
+            <line x1="60" y1="60" x2="77" y2="77"/>
+            <line x1="23" y1="77" x2="40" y2="60"/>
+            <line x1="60" y1="40" x2="77" y2="23"/>
+          </g>
+        </svg>
+        <h1 class="auth-title">Official Sign In</h1>
+        <p class="auth-subtitle">Skill Intelligence &amp; Learning Platform · OSS</p>
+      </div>
+
+      <!-- Flash messages -->
+      <%- include('../partials/flash') %>
+
+      <!-- Form -->
+      <form action="/login" method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="email" class="form-label">Official Email Address *</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            class="form-control" 
+            placeholder="e.g. learner@ossi.gov.in" 
+            required 
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password *</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            class="form-control" 
+            placeholder="••••••••" 
+            required 
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-saffron btn-block btn-lg" style="width:100%; margin-top:10px;">
+          Sign In <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <div class="auth-footer-links">
+        <span>Don't have an official account?</span>
+        <a href="/register" class="auth-link-bold">Register here</a>
+      </div>
+
+      <!-- Demo Credentials Tip Box -->
+      <div class="demo-tip-box">
+        <div class="tip-title">⚡ Quick Demo Credentials</div>
+        <div class="tip-body">
+          <div class="tip-row" onclick="fillCreds('learner@ossi.gov.in', 'learner123')">
+            <strong>Learner:</strong> <code>learner@ossi.gov.in</code> / <code>learner123</code>
+            <span class="click-chip">Click to fill</span>
+          </div>
+          <div class="tip-row" onclick="fillCreds('admin@ossi.gov.in', 'admin123')">
+            <strong>Admin:</strong> <code>admin@ossi.gov.in</code> / <code>admin123</code>
+            <span class="click-chip">Click to fill</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+  <script>
+    function fillCreds(e, p) {
+      document.getElementById('email').value = e;
+      document.getElementById('password').value = p;
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,141 @@
+<!-- INTERACTIVE iGOT COURSE LEARNING WORKSPACE & CERTIFICATION MODAL -->
+<dialog id="course-player-modal" class="course-player-dialog" aria-labelledby="player-course-title">
+  <!-- 1. Modal Header -->
+  <div class="player-header">
+    <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+      <div class="player-emblem-icon">🎓</div>
+      <div style="min-width:0;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px;">
+          <span class="course-domain-pill domain-statistical" id="player-domain-pill">Statistical</span>
+          <span style="font-size:0.72rem; color:#ffd08a; font-weight:700;">★ NSSTA TPAC Accredited</span>
+        </div>
+        <h2 id="player-course-title" class="player-title">Course Learning Workspace</h2>
+      </div>
+    </div>
+    <button type="button" class="auth-close-btn" onclick="closeCoursePlayer()" aria-label="Close learning workspace">✕</button>
+  </div>
+
+  <!-- 2. Progress Tracker Bar -->
+  <div class="player-progress-strip">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <span style="font-size:0.84rem; font-weight:700; color:var(--igot-navy);">Course Curriculum Completion</span>
+      <span id="player-progress-pct" style="font-size:0.88rem; font-weight:800; color:var(--igot-saffron-dark); font-family:'IBM Plex Mono', monospace;">0%</span>
+    </div>
+    <div class="progress-track" style="height:10px;">
+      <div class="progress-fill saffron" id="player-progress-fill" style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <!-- 3. Main Learning Content View -->
+  <div class="player-body" id="player-learning-view">
+    <!-- Left: Module Syllabus Navigation -->
+    <div class="player-sidebar">
+      <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:#64748b; letter-spacing:0.05em; margin-bottom:12px;">
+        Curriculum Modules (4 Parts)
+      </div>
+      <div class="module-nav-list" id="module-nav-list">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+
+    <!-- Right: Active Lesson Reader -->
+    <div class="player-content-pane">
+      <div class="lesson-header">
+        <span class="lesson-badge" id="lesson-module-tag">MODULE 1 OF 4</span>
+        <h3 class="lesson-title" id="lesson-title">Orientation &amp; Conceptual Foundation</h3>
+        <span style="font-size:0.78rem; color:#64748b;">⏱️ Estimated time: 45 mins</span>
+      </div>
+
+      <div class="lesson-body-text" id="lesson-body-text">
+        <!-- Injected lesson text -->
+      </div>
+
+      <!-- Action Button Bar -->
+      <div class="lesson-footer-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-prev-module" onclick="navigateModule(-1)">
+          ← Previous Module
+        </button>
+        <button type="button" class="btn btn-saffron" id="btn-complete-module" onclick="completeCurrentModule()">
+          ✓ Mark Module Complete &amp; Continue <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Certificate Celebration View (Appears upon 100% completion) -->
+  <div class="player-body" id="player-certificate-view" style="display:none; flex-direction:column; padding:30px 24px; align-items:center;">
+    <div style="text-align:center; max-width:760px; margin-bottom:20px;">
+      <div style="font-size:3rem; margin-bottom:6px;">🎉</div>
+      <h2 style="font-size:1.8rem; font-weight:800; color:var(--igot-navy);">Congratulations on Completing the Course!</h2>
+      <p style="color:var(--text-secondary); font-size:0.95rem; margin-top:4px;">
+        Your verified competency score has been elevated by <strong>+0.25</strong> in your official FRAC profile.
+      </p>
+    </div>
+
+    <!-- Official Verifiable Certificate Layout -->
+    <div class="gov-certificate-card" id="printable-certificate">
+      <div class="cert-border-outer">
+        <div class="cert-border-inner">
+          <!-- Emblem Header -->
+          <div style="text-align:center; margin-bottom:14px;">
+            <svg width="44" height="50" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 4px;">
+              <circle cx="50" cy="40" r="28" fill="#1b365d" opacity="0.1"/>
+              <path d="M50 15 C45 25, 30 35, 30 55 C30 75, 45 85, 50 95 C55 85, 70 75, 70 55 C70 35, 55 25, 50 15 Z" fill="#1b365d"/>
+              <circle cx="50" cy="55" r="14" fill="#ffffff"/>
+              <circle cx="50" cy="55" r="12" stroke="#1b365d" stroke-width="2" fill="none"/>
+              <circle cx="50" cy="55" r="3" fill="#1b365d"/>
+              <path d="M25 98 L75 98 L70 108 L30 108 Z" fill="#f2994a"/>
+            </svg>
+            <div style="font-size:0.75rem; font-weight:800; color:#1b365d; letter-spacing:0.06em;">GOVERNMENT OF INDIA</div>
+            <div style="font-size:0.68rem; font-weight:700; color:#475569;">MINISTRY OF STATISTICS &amp; PROGRAMME IMPLEMENTATION</div>
+            <div style="font-size:0.68rem; font-weight:700; color:#d97706; margin-top:2px;">MISSION KARMAYOGI BHARAT (NPCSCB)</div>
+          </div>
+
+          <div style="text-align:center; margin:16px 0;">
+            <div style="font-size:1.4rem; font-weight:800; color:#1b365d; letter-spacing:0.05em; font-family:'Times New Roman', serif;">
+              CERTIFICATE OF CAPACITY BUILDING
+            </div>
+            <div style="font-size:0.8rem; color:#64748b; margin-top:4px;">This is proudly presented to</div>
+            <div style="font-size:1.6rem; font-weight:800; color:#d97706; margin:8px 0; font-family:'Times New Roman', serif;" id="cert-user-name">
+              Official Learner
+            </div>
+            <div style="font-size:0.85rem; color:#334155;">
+              for successfully completing the national accredited training programme:
+            </div>
+            <div style="font-size:1.25rem; font-weight:800; color:#1b365d; margin:10px 0;" id="cert-course-name">
+              Course Title
+            </div>
+          </div>
+
+          <!-- Bottom Meta Strip -->
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid #cbd5e1; padding-top:14px; margin-top:20px; font-size:0.75rem;">
+            <div>
+              <div><strong>Credential ID:</strong> <span id="cert-credential-id" style="font-family:'IBM Plex Mono', monospace;">IGOT-CBP-2026-8891</span></div>
+              <div style="color:#64748b;"><strong>Issue Date:</strong> <span id="cert-issue-date">2 September 2026</span></div>
+              <div style="color:#16a34a; font-weight:700; margin-top:2px;">✓ Verified via Digilocker &amp; NSSTA TPAC</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="width:90px; height:1px; background:#1b365d; margin-bottom:4px;"></div>
+              <div style="font-weight:700; color:#1b365d;">Director, NSSTA</div>
+              <div style="color:#64748b; font-size:0.65rem;">National Statistical Academy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display:flex; gap:12px; margin-top:24px;">
+      <button type="button" class="btn btn-secondary" onclick="window.print()">
+        🖨️ Print / Save Certificate
+      </button>
+      <a href="/learner" class="btn btn-primary">
+        Go to My Dashboard <span class="btn-arrow">→</span>
+      </a>
+      <button type="button" class="btn btn-outline-white" style="color:var(--igot-navy); border-color:#cbd5e1;" onclick="closeCoursePlayer()">
+        Close
+      </button>
+    </div>
+  </div>
+</dialog>
+

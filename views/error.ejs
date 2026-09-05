@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { pageTitle: 'Application Error — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('partials/navbar') %>
+
+  <main class="page-container" style="max-width: 720px; margin: 80px auto; padding: 0 20px;">
+    <div class="card-box" style="padding: 50px 40px; text-align: center;">
+      <div style="font-size: 3.5rem; margin-bottom: 12px;">⚠️</div>
+      <h1 style="font-size: 2rem; font-weight: 800; color: var(--danger); margin-bottom: 8px;">
+        <%= typeof pageTitle !== 'undefined' ? pageTitle : 'System Processing Error' %>
+      </h1>
+      <p style="color: var(--text); font-size: 1.05rem; line-height: 1.6; margin-bottom: 20px;">
+        <%= typeof message !== 'undefined' ? message : 'An unexpected exception occurred while processing this governmental service request.' %>
+      </p>
+
+      <% if (typeof error !== 'undefined' && error && error.stack && process.env.NODE_ENV !== 'production') { %>
+        <div style="text-align:left; background:#0f172a; color:#38bdf8; padding:16px; border-radius:8px; font-family:'IBM Plex Mono', monospace; font-size:0.8rem; overflow-x:auto; margin-bottom:24px;">
+          <%= error.stack %>
+        </div>
+      <% } %>
+
+      <div style="display:flex; justify-content:center; gap:12px;">
+        <a href="/" class="btn btn-saffron btn-lg">Back to Safe Ground</a>
+        <button type="button" class="btn btn-outline-white btn-lg" onclick="window.history.back()">Previous Page</button>
+      </div>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+
+</body>
+</html>
+

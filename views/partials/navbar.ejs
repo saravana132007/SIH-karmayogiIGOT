@@ -1,0 +1,91 @@
+<!-- Free-tier Server Wake Banner (Render cold start notice) -->
+<div id="wake-banner" style="display:none; background:#F4A300; color:#1B2A4A; text-align:center; padding:10px 16px; font-weight:700; font-size:0.9rem; z-index:9999; border-bottom:2px solid #d97706;"></div>
+
+<!-- iGOT Karmayogi Official Government Header -->
+<header class="igot-navbar" role="banner">
+  <div class="navbar-container">
+    <!-- Left Brand Identity -->
+    <a href="/" class="navbar-brand" aria-label="iGOT Karmayogi Skill Intelligence Platform">
+      <div class="brand-emblem-wrap">
+        <!-- Official Ashoka Chakra Emblem SVG -->
+        <svg class="ashoka-chakra-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 1"/>
+          <circle cx="50" cy="50" r="41" stroke="#F4A300" stroke-width="2"/>
+          <circle cx="50" cy="50" r="14" fill="#ffffff"/>
+          <circle cx="50" cy="50" r="7" fill="#1B2A4A"/>
+          <!-- 24 Spokes -->
+          <g stroke="#ffffff" stroke-width="1.8" stroke-linecap="round">
+            <line x1="50" y1="9" x2="50" y2="40"/>
+            <line x1="50" y1="60" x2="50" y2="91"/>
+            <line x1="9" y1="50" x2="40" y2="50"/>
+            <line x1="60" y1="50" x2="91" y2="50"/>
+            <line x1="21" y1="21" x2="43" y2="43"/>
+            <line x1="57" y1="57" x2="79" y2="79"/>
+            <line x1="21" y1="79" x2="43" y2="57"/>
+            <line x1="57" y1="43" x2="79" y2="21"/>
+            <line x1="12" y1="35" x2="41" y2="46"/>
+            <line x1="59" y1="54" x2="88" y2="65"/>
+            <line x1="35" y1="12" x2="46" y2="41"/>
+            <line x1="54" y1="59" x2="65" y2="88"/>
+            <line x1="65" y1="12" x2="54" y2="41"/>
+            <line x1="46" y1="59" x2="35" y2="88"/>
+            <line x1="88" y1="35" x2="59" y2="46"/>
+            <line x1="41" y1="54" x2="12" y2="65"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-text-block">
+        <div class="brand-title">iGOT Karmayogi</div>
+        <div class="brand-subtitle">Skill Intelligence Platform · OSS</div>
+      </div>
+    </a>
+
+    <!-- Center Navigation Links -->
+    <nav class="navbar-nav-links" id="navbar-links" aria-label="Primary navigation">
+      <a href="/catalog" class="nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/catalog')) ? 'active' : '' %>">Course Catalog</a>
+      <a href="/assessments" class="nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/assessments')) ? 'active' : '' %>">Assessments</a>
+      <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+        <% if (currentUser.role === 'admin') { %>
+          <a href="/admin/dashboard" class="nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/admin')) ? 'active' : '' %>">Workforce Overview</a>
+          <a href="/generator" class="nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/generator')) ? 'active' : '' %>">AI Generator</a>
+        <% } else { %>
+          <a href="/learner/dashboard" class="nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/learner/dashboard')) ? 'active' : '' %>">My Dashboard</a>
+          <a href="/learner/profile" class="nav-item <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/learner/profile')) ? 'active' : '' %>">My Profile</a>
+        <% } %>
+      <% } %>
+      <a href="/share" class="nav-item <%= (typeof currentPath !== 'undefined' && currentPath === '/share') ? 'active' : '' %>">🔗 Share</a>
+    </nav>
+
+    <!-- Right User / Auth Menu & Mobile Hamburger -->
+    <div class="navbar-actions">
+      <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+        <div class="user-profile-badge">
+          <div class="user-avatar-circle">
+            <%= (currentUser.name || 'U').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase() %>
+          </div>
+          <div class="user-meta-info">
+            <span class="user-meta-name"><%= currentUser.name %></span>
+            <span class="user-meta-role badge-<%= currentUser.role %>">
+              <%= currentUser.role === 'admin' ? 'ADMIN' : 'LEARNER' %>
+            </span>
+          </div>
+        </div>
+        <a href="/logout" class="btn btn-outline-saffron btn-sm" title="Sign out of account">
+          Logout
+        </a>
+      <% } else { %>
+        <a href="/login" class="btn btn-saffron btn-sm">
+          Sign In
+        </a>
+        <a href="/register" class="btn btn-outline-white btn-sm">
+          Register
+        </a>
+      <% } %>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" id="hamburger-btn" aria-label="Open mobile navigation menu" type="button">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

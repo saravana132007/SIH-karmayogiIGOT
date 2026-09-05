@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { pageTitle: 'Skill Intelligence & Learning Platform — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <!-- 1. TOP NAVBAR -->
+  <%- include('partials/navbar') %>
+
+  <!-- FLASH MESSAGES -->
+  <div class="flash-container">
+    <%- include('partials/flash') %>
+  </div>
+
+  <main>
+    <!-- 2. NAVY HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>MISSION KARMAYOGI · MoSPI COMPETENCY DIRECTIVE</span>
+        </div>
+        <h1 class="hero-headline">
+          AI-Powered Skill Intelligence for India's Official Statistical System
+        </h1>
+        <p class="hero-subtext">
+          Diagnose competency baselines, identify role-based skill gaps, and access accredited capacity building tracks from iGOT Karmayogi and NSSTA TPAC for Indian Statistical Service (ISS) and Subordinate Statistical Service (SSS) officials.
+        </p>
+        <div class="hero-cta-group">
+          <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+            <a href="<%= currentUser.role === 'admin' ? '/admin/dashboard' : '/learner/dashboard' %>" class="btn btn-saffron btn-lg">
+              Go to My Workspace <span class="btn-arrow">→</span>
+            </a>
+            <a href="/catalog" class="btn btn-outline-white btn-lg">
+              Browse Course Catalog
+            </a>
+          <% } else { %>
+            <a href="/login" class="btn btn-saffron btn-lg">
+              Sign In to Platform <span class="btn-arrow">→</span>
+            </a>
+            <a href="/register" class="btn btn-outline-white btn-lg">
+              Register Official Account
+            </a>
+          <% } %>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STATS ROW -->
+    <section class="stats-ribbon-section">
+      <div class="stats-ribbon-container">
+        <div class="stat-ribbon-item">
+          <div class="stat-ribbon-num">4 Core</div>
+          <div class="stat-ribbon-label">Competency Domains (FRAC Aligned)</div>
+        </div>
+        <div class="stat-ribbon-divider"></div>
+        <div class="stat-ribbon-item">
+          <div class="stat-ribbon-num">iGOT + NSSTA</div>
+          <div class="stat-ribbon-label">Accredited Multi-Cadre Curriculum</div>
+        </div>
+        <div class="stat-ribbon-divider"></div>
+        <div class="stat-ribbon-item">
+          <div class="stat-ribbon-num">AI Diagnostics</div>
+          <div class="stat-ribbon-label">Automated MCQ &amp; Gap Intelligence</div>
+        </div>
+        <div class="stat-ribbon-divider"></div>
+        <div class="stat-ribbon-item">
+          <div class="stat-ribbon-num">100% OSS</div>
+          <div class="stat-ribbon-label">Customized for Central &amp; State Statistics</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3-COLUMN FEATURE CARDS -->
+    <section class="feature-cards-section">
+      <div class="section-header text-center">
+        <span class="section-tag">CAPABILITY ARCHITECTURE</span>
+        <h2 class="section-title">Built for Role-Based Civil Service Excellence</h2>
+        <p class="section-desc">
+          Aligned with the Framework for Roles, Activities, and Competencies (FRAC) under Mission Karmayogi.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-teal">
+            <span class="feature-icon">🎯</span>
+          </div>
+          <h3 class="feature-card-title">Competency Assessment</h3>
+          <p class="feature-card-desc">
+            Standardized diagnostic evaluations that benchmark knowledge across Statistical Methods, Technical &amp; Data Analysis, Digital Governance, and Managerial Leadership.
+          </p>
+          <ul class="feature-bullet-list">
+            <li>Interactive question sets calibrated to OSS standards</li>
+            <li>Instant scoring with detailed reasoning and explanations</li>
+            <li>Baseline scoring seeded from verified job roles</li>
+          </ul>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-saffron">
+            <span class="feature-icon">📊</span>
+          </div>
+          <h3 class="feature-card-title">Skill-Gap Analysis</h3>
+          <p class="feature-card-desc">
+            Automated comparison between your assessed competency profile and the target expectations for your designation (e.g. Deputy Director, NSSO or Investigator, FOD).
+          </p>
+          <ul class="feature-bullet-list">
+            <li>Prioritized gap mapping (High, Medium, Low)</li>
+            <li>Dynamic target markers per domain on interactive charts</li>
+            <li>Predictive alerts for workforce capacity coordinators</li>
+          </ul>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-gold">
+            <span class="feature-icon">🚀</span>
+          </div>
+          <h3 class="feature-card-title">Personalised Learning Paths</h3>
+          <p class="feature-card-desc">
+            Intelligent course recommendation engine pairing each open skill gap with curated programmes from iGOT Karmayogi and NSSTA's Training Programme Annual Calendar (TPAC).
+          </p>
+          <ul class="feature-bullet-list">
+            <li>Adaptive level targeting (Foundation, Intermediate, Advanced)</li>
+            <li>One-click enrolment with continuous progress logging</li>
+            <li>Automated +0.25 domain score elevation on completion</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CALL TO ACTION SECTION -->
+    <section class="cta-banner-section">
+      <div class="cta-banner-container">
+        <div class="cta-content">
+          <h2 class="cta-heading">Empower Your Statistical Career in Governance</h2>
+          <p class="cta-sub">
+            Join statistical officers across India advancing evidence-based policy making through structured, accredited capacity building.
+          </p>
+        </div>
+        <div class="cta-action">
+          <a href="/register" class="btn btn-saffron btn-lg">
+            Create Official Account <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <%- include('partials/footer') %>
+
+</body>
+</html>
+

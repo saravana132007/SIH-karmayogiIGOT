@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { pageTitle: 'Course Catalog — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('partials/navbar') %>
+
+  <main class="page-container" style="max-width:1240px; margin: 30px auto; padding: 0 20px;">
+    <%- include('partials/flash') %>
+
+    <!-- Catalog Header -->
+    <div class="catalog-header-bar" style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
+      <div>
+        <div class="hero-badge" style="margin-bottom:6px;">
+          <span>NATIONAL CAPACITY BUILDING CATALOG</span>
+        </div>
+        <h1 style="font-size:2rem; font-weight:800; color:var(--navy); margin:0;">Accredited Statistical Courses</h1>
+        <p style="color:var(--muted); font-size:0.95rem; margin-top:4px;">
+          Programmes aligned with the Official Statistical System (OSS) and accredited under Mission Karmayogi.
+        </p>
+      </div>
+
+      <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'admin') { %>
+        <div>
+          <button type="button" class="btn btn-outline-saffron" onclick="handleIgotSync()">
+            🔄 Sync from iGOT Karmayogi
+          </button>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="catalog-filter-panel card-box" style="margin-bottom: 28px; padding: 18px 24px;">
+      <form action="/catalog" method="GET" class="filter-form" style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between;">
+        
+        <!-- Domain Dropdown -->
+        <div style="display:flex; align-items:center; gap:10px;">
+          <label for="domain" style="font-weight:700; color:var(--navy); font-size:0.9rem;">Competency Domain:</label>
+          <select id="domain" name="domain" class="form-control" onchange="this.form.submit()" style="width:260px;">
+            <% 
+              const curDomain = typeof selectedDomain !== 'undefined' ? selectedDomain : '';
+              const curProvider = typeof selectedProvider !== 'undefined' ? selectedProvider : 'all';
+            %>
+            <option value="">All Domains (4 Core Areas)</option>
+            <option value="statistical" <%= curDomain === 'statistical' ? 'selected' : '' %>>Statistical Methods</option>
+            <option value="technical" <%= curDomain === 'technical' ? 'selected' : '' %>>Technical &amp; Data Skills</option>
+            <option value="digitalGovernance" <%= curDomain === 'digitalGovernance' ? 'selected' : '' %>>Digital Governance</option>
+            <option value="managerial" <%= curDomain === 'managerial' ? 'selected' : '' %>>Managerial &amp; Leadership</option>
+          </select>
+        </div>
+
+        <!-- Provider Radios -->
+        <div style="display:flex; align-items:center; gap:16px;">
+          <span style="font-weight:700; color:var(--navy); font-size:0.9rem;">Accredited Provider:</span>
+          <label class="radio-pill-label">
+            <input type="radio" name="provider" value="all" <%= curProvider === 'all' ? 'checked' : '' %> onchange="this.form.submit()" />
+            <span>All Providers</span>
+          </label>
+          <label class="radio-pill-label">
+            <input type="radio" name="provider" value="igot" <%= curProvider === 'igot' ? 'checked' : '' %> onchange="this.form.submit()" />
+            <span>iGOT Karmayogi</span>
+          </label>
+          <label class="radio-pill-label">
+            <input type="radio" name="provider" value="nssta" <%= curProvider === 'nssta' ? 'checked' : '' %> onchange="this.form.submit()" />
+            <span>NSSTA TPAC</span>
+          </label>
+        </div>
+
+        <div>
+          <a href="/catalog" class="btn btn-outline-white btn-sm" style="font-size:0.82rem;">Reset Filters</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- COURSE GRID (3 COLUMNS) -->
+    <% if (courses && courses.length > 0) { %>
+      <div class="courses-card-grid-3col">
+        <% courses.forEach(c => { %>
+          <div class="course-enrollment-card">
+            <div class="course-card-top">
+              <span class="provider-badge provider-<%= c.provider.includes('NSSTA') ? 'nssta' : 'igot' %>">
+                <%= c.provider %>
+              </span>
+              <span class="level-chip level-<%= c.level %>"><%= c.level ? c.level.toUpperCase() : 'FOUNDATION' %></span>
+              <span class="duration-chip">⏱️ <%= c.durationHours || 10 %> hrs</span>
+            </div>
+
+            <div style="margin: 8px 0;">
+              <span class="badge-domain"><%= c.domain %></span>
+              <span style="font-size:0.75rem; color:var(--muted); margin-left:6px;">Mode: <%= c.mode || 'self-paced' %></span>
+            </div>
+
+            <h3 class="course-title"><%= c.title %></h3>
+            <p class="course-desc"><%= c.description || 'Comprehensive capacity building module aligned with MoSPI competency framework.' %></p>
+
+            <% if (c.skillsCovered && c.skillsCovered.length > 0) { %>
+              <div class="skills-covered-pills" style="margin-bottom:14px;">
+                <% c.skillsCovered.forEach(s => { %>
+                  <span class="skill-mini-pill"><%= s %></span>
+                <% }) %>
+              </div>
+            <% } %>
+
+            <div class="course-card-action">
+              <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+                <form action="/learner/enroll/<%= c._id %>" method="POST">
+                  <button type="submit" class="btn btn-saffron btn-sm btn-block">
+                    Enrol in Course <span class="btn-arrow">→</span>
+                  </button>
+                </form>
+              <% } else { %>
+                <a href="/login" class="btn btn-saffron btn-sm btn-block">
+                  Sign In to Enrol <span class="btn-arrow">→</span>
+                </a>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="card-box empty-state-card" style="padding:60px 20px;">
+        <div class="empty-icon">🔍</div>
+        <h3>No courses found matching criteria</h3>
+        <p style="color:var(--muted); margin-top:6px;">Try adjusting your domain or provider filter above.</p>
+        <a href="/catalog" class="btn btn-saffron" style="margin-top:16px;">View All Courses</a>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    async function handleIgotSync() {
+      if (!confirm('Initiate live course catalog synchronization with iGOT Karmayogi API?')) return;
+      try {
+        const res = await fetch('/api/courses/sync-igot', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+        const data = await res.json();
+        if (res.status === 501) {
+          alert(`ℹ️ iGOT Sync Stub Notice:\n\n${data.error}\n\n${data.documentation}`);
+        } else if (res.ok) {
+          alert(`✓ iGOT Sync Complete: ${data.synced || 0} courses updated.`);
+          window.location.reload();
+        } else {
+          alert(`Sync failed: ${data.error}`);
+        }
+      } catch (err) {
+        alert(`Error initiating sync: ${err.message}`);
+      }
+    }
+  </script>
+</body>
+</html>

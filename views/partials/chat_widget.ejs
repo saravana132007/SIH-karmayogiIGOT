@@ -1,0 +1,181 @@
+<!-- Floating AI Learning Assistant Widget: Karmayogi Saathi 🤖 -->
+<div id="karmayogi-saathi-widget" class="saathi-widget-container" aria-label="AI Learning Assistant">
+  
+  <!-- Floating Launcher Button -->
+  <button 
+    type="button" 
+    id="saathi-launcher-btn" 
+    class="saathi-launcher-fab" 
+    onclick="toggleSaathiChat()" 
+    aria-label="Open Karmayogi Saathi Chat"
+    title="Chat with Karmayogi Saathi"
+  >
+    <span class="saathi-fab-icon">🤖</span>
+    <span class="saathi-fab-ping"></span>
+  </button>
+
+  <!-- Chat Panel (380px wide x 480px tall) -->
+  <div id="saathi-chat-panel" class="saathi-chat-box" style="display: none;">
+    <!-- Navy Header -->
+    <div class="saathi-header">
+      <div class="saathi-header-left">
+        <div class="saathi-avatar">🤖</div>
+        <div>
+          <h3 class="saathi-title">Karmayogi Saathi</h3>
+          <span class="saathi-status">● Online · AI Learning Advisor</span>
+        </div>
+      </div>
+      <div class="saathi-header-actions">
+        <button type="button" class="saathi-btn-icon" onclick="clearSaathiHistory()" title="New conversation / Reset history">
+          🔄
+        </button>
+        <button type="button" class="saathi-btn-icon" onclick="toggleSaathiChat()" title="Close chat">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Messages Body -->
+    <div class="saathi-messages" id="saathi-messages-list">
+      <div class="saathi-msg saathi-msg-bot">
+        <div class="saathi-bubble">
+          Namaste! I am Karmayogi Saathi, your dedicated AI learning advisor for the Official Statistical System. How can I guide your capacity building today?
+        </div>
+        <span class="saathi-time"><%= new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) %></span>
+      </div>
+    </div>
+
+    <!-- Typing Indicator (Hidden by default) -->
+    <div id="saathi-typing" class="saathi-typing-indicator" style="display: none;">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="typing-label">Saathi is thinking...</span>
+    </div>
+
+    <!-- Suggested Quick-Reply Chips (Visible initially) -->
+    <div class="saathi-quick-chips" id="saathi-chips">
+      <button type="button" class="saathi-chip" onclick="sendQuickReply('What are my skill gaps?')">
+        What are my skill gaps?
+      </button>
+      <button type="button" class="saathi-chip" onclick="sendQuickReply('Which course should I do next?')">
+        Which course should I do next?
+      </button>
+      <button type="button" class="saathi-chip" onclick="sendQuickReply('How do I prepare for assessments?')">
+        How do I prepare for assessments?
+      </button>
+      <button type="button" class="saathi-chip" onclick="sendQuickReply('Explain my competency score')">
+        Explain my competency score
+      </button>
+    </div>
+
+    <!-- Input Footer Form -->
+    <form class="saathi-input-form" onsubmit="handleSaathiSubmit(event)">
+      <input 
+        type="text" 
+        id="saathi-user-input" 
+        class="saathi-input-field" 
+        placeholder="Ask Saathi a question..." 
+        autocomplete="off" 
+        required 
+      />
+      <button type="submit" class="saathi-send-btn" aria-label="Send message">
+        ➤
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function toggleSaathiChat() {
+    const panel = document.getElementById('saathi-chat-panel');
+    const isHidden = panel.style.display === 'none';
+    panel.style.display = isHidden ? 'flex' : 'none';
+    if (isHidden) {
+      document.getElementById('saathi-user-input').focus();
+    }
+  }
+
+  function appendSaathiMessage(text, isUser = false, timestamp = null) {
+    const list = document.getElementById('saathi-messages-list');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = isUser ? 'saathi-msg saathi-msg-user' : 'saathi-msg saathi-msg-bot';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'saathi-bubble';
+    bubble.textContent = text;
+
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'saathi-time';
+    timeSpan.textContent = timestamp || new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+    msgDiv.appendChild(bubble);
+    msgDiv.appendChild(timeSpan);
+    list.appendChild(msgDiv);
+    list.scrollTop = list.scrollHeight;
+  }
+
+  async function handleSaathiSubmit(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById('saathi-user-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    // Hide chips after first interaction
+    const chips = document.getElementById('saathi-chips');
+    if (chips) chips.style.display = 'none';
+
+    appendSaathiMessage(text, true);
+    input.value = '';
+
+    const typing = document.getElementById('saathi-typing');
+    typing.style.display = 'flex';
+    const list = document.getElementById('saathi-messages-list');
+    list.scrollTop = list.scrollHeight;
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      typing.style.display = 'none';
+
+      if (res.ok) {
+        appendSaathiMessage(data.reply, false, data.timestamp);
+      } else {
+        appendSaathiMessage(data.error || data.reply || "I'm having a little trouble right now. Please try again in a moment.", false);
+      }
+    } catch (err) {
+      typing.style.display = 'none';
+      appendSaathiMessage("I'm having a little trouble right now. Please try again in a moment, or check your dashboard for course recommendations.", false);
+    }
+  }
+
+  function sendQuickReply(text) {
+    document.getElementById('saathi-user-input').value = text;
+    handleSaathiSubmit(null);
+  }
+
+  async function clearSaathiHistory() {
+    if (!confirm('Start a new conversation and clear previous chat history?')) return;
+    try {
+      await fetch('/api/chat/clear', { method: 'POST' });
+      const list = document.getElementById('saathi-messages-list');
+      list.innerHTML = `
+        <div class="saathi-msg saathi-msg-bot">
+          <div class="saathi-bubble">
+            Conversation reset. Namaste! How may I assist your learning path today?
+          </div>
+          <span class="saathi-time">${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
+        </div>
+      `;
+      const chips = document.getElementById('saathi-chips');
+      if (chips) chips.style.display = 'flex';
+    } catch (e) {
+      console.warn('Could not reset chat history:', e);
+    }
+  }
+</script>
+

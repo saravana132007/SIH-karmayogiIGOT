@@ -1,0 +1,64 @@
+<!-- iGOT Karmayogi Left Navigation Sidebar (240px) -->
+<aside class="igot-sidebar" role="navigation" aria-label="Dashboard navigation">
+  <!-- User Profile Header -->
+  <div class="sidebar-user-card">
+    <div class="sidebar-avatar">
+      <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+        <%= (currentUser.name || 'U').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase() %>
+      <% } else { %>
+        GS
+      <% } %>
+    </div>
+    <div class="sidebar-user-name">
+      <%= (typeof currentUser !== 'undefined' && currentUser) ? currentUser.name : 'Civil Servant' %>
+    </div>
+    <div class="sidebar-user-designation">
+      <%= (typeof currentUser !== 'undefined' && currentUser) ? (currentUser.designation || 'Statistical Officer') : 'Official' %>
+    </div>
+    <div class="sidebar-user-cadre">
+      <%= (typeof currentUser !== 'undefined' && currentUser) ? (currentUser.cadre || 'MoSPI Cadre') : 'OSS' %>
+    </div>
+  </div>
+
+  <!-- Navigation Links -->
+  <nav class="sidebar-menu">
+    <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'admin') { %>
+      <div class="sidebar-section-title">ADMINISTRATION</div>
+      <a href="/admin/dashboard" class="sidebar-link <%= (typeof currentPath !== 'undefined' && currentPath === '/admin/dashboard') ? 'active' : '' %>">
+        <span class="sidebar-icon">📊</span> Workforce Overview
+      </a>
+      <a href="/catalog" class="sidebar-link <%= (typeof currentPath !== 'undefined' && currentPath === '/catalog') ? 'active' : '' %>">
+        <span class="sidebar-icon">📚</span> Course Catalog
+      </a>
+      <a href="/assessments" class="sidebar-link <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/assessments')) ? 'active' : '' %>">
+        <span class="sidebar-icon">📝</span> Assessments
+      </a>
+      <a href="/generator" class="sidebar-link <%= (typeof currentPath !== 'undefined' && currentPath === '/generator') ? 'active' : '' %>">
+        <span class="sidebar-icon">⚡</span> AI Generator
+      </a>
+    <% } else { %>
+      <div class="sidebar-section-title">LEARNING TRACK</div>
+      <a href="/learner/dashboard" class="sidebar-link <%= (typeof currentPath !== 'undefined' && currentPath === '/learner/dashboard') ? 'active' : '' %>">
+        <span class="sidebar-icon">📈</span> Dashboard
+      </a>
+      <a href="/catalog" class="sidebar-link <%= (typeof currentPath !== 'undefined' && currentPath === '/catalog') ? 'active' : '' %>">
+        <span class="sidebar-icon">📚</span> Course Catalog
+      </a>
+      <a href="/assessments" class="sidebar-link <%= (typeof currentPath !== 'undefined' && currentPath.startsWith('/assessments')) ? 'active' : '' %>">
+        <span class="sidebar-icon">📝</span> Assessments
+      </a>
+      <a href="/learner/profile" class="sidebar-link <%= (typeof currentPath !== 'undefined' && currentPath === '/learner/profile') ? 'active' : '' %>">
+        <span class="sidebar-icon">👤</span> My Profile
+      </a>
+    <% } %>
+  </nav>
+
+  <!-- Bottom Lockup -->
+  <div class="sidebar-footer-lockup">
+    <div class="lockup-line">
+      <span class="lockup-dot"></span>
+      <span class="lockup-text">Powered by <strong>iGOT Karmayogi</strong></span>
+    </div>
+    <div class="lockup-sub">Ministry of Statistics &amp; PI</div>
+  </div>
+</aside>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { pageTitle: `Result: ${assessment.title} — iGOT Karmayogi` }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('../partials/navbar') %>
+
+  <div class="dashboard-wrapper">
+    <%- include('../partials/sidebar') %>
+
+    <main class="dashboard-main-content">
+      <%- include('../partials/flash') %>
+
+      <!-- Header -->
+      <div class="dashboard-welcome-banner">
+        <div>
+          <h1 class="welcome-title">Assessment Performance Evaluation</h1>
+          <p class="welcome-subtext"><%= assessment.title %> • Taken on <%= new Date().toLocaleDateString('en-IN') %></p>
+        </div>
+        <div class="welcome-actions">
+          <a href="/assessments" class="btn btn-outline-white btn-sm">All Assessments</a>
+          <a href="/learner/dashboard" class="btn btn-saffron btn-sm">My Dashboard <span class="btn-arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- SCORE BANNER (Pass ≥ 60% Green, Fail < 60% Red) -->
+      <div class="score-result-banner <%= passed ? 'pass-banner' : 'fail-banner' %>" style="border-radius:var(--radius-lg); padding:28px; margin-bottom:28px; text-align:center;">
+        <div style="font-size:3.5rem; margin-bottom:8px;"><%= passed ? '🎉' : '📚' %></div>
+        <h2 style="font-size:2rem; font-weight:800; margin-bottom:6px; color:#ffffff;">
+          You scored <%= correctCount %> / <%= total %> (<%= score %>%)
+        </h2>
+        <p style="font-size:1.1rem; color:#ffffff; opacity:0.95; max-width:640px; margin:0 auto;">
+          <% if (passed) { %>
+            <strong>Congratulations!</strong> You have successfully cleared the passing benchmark (&ge;60%) for this competency diagnostic.
+          <% } else { %>
+            <strong>Needs Improvement:</strong> You scored below the 60% passing benchmark. We recommend reviewing the accredited courses below to close knowledge gaps.
+          <% } %>
+        </p>
+      </div>
+
+      <!-- PER-QUESTION REVIEW TABLE -->
+      <div class="card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Comprehensive Question-by-Question Review</h2>
+            <p class="section-card-sub">Correct answers highlighted green, incorrect answers highlighted red with official explanations</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table review-table">
+            <thead>
+              <tr>
+                <th style="width:40px;">#</th>
+                <th style="width:35%;">Question</th>
+                <th style="width:20%;">Your Answer</th>
+                <th style="width:20%;">Correct Answer</th>
+                <th style="width:80px; text-align:center;">Result</th>
+                <th>Official Explanation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% review.forEach((item, idx) => { %>
+                <tr class="<%= item.isCorrect ? 'row-correct' : 'row-incorrect' %>">
+                  <td><strong><%= idx + 1 %></strong></td>
+                  <td><strong><%= item.question %></strong></td>
+                  <td>
+                    <span class="answer-pill <%= item.isCorrect ? 'pill-green' : 'pill-red' %>">
+                      <%= item.userAnswer %>
+                    </span>
+                  </td>
+                  <td>
+                    <span class="answer-pill pill-green">
+                      <%= item.correctAnswer %>
+                    </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="status-indicator-badge <%= item.isCorrect ? 'badge-success' : 'badge-danger' %>">
+                      <%= item.isCorrect ? '✓ Correct' : '✗ Incorrect' %>
+                    </span>
+                  </td>
+                  <td style="font-size:0.88rem; color:var(--text); line-height:1.5;">
+                    <%= item.explanation || 'Refer to standard MoSPI training documentation for details.' %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 24px; display:flex; justify-content: space-between; align-items:center;">
+          <a href="/assessments/<%= assessment._id %>/attempt" class="btn btn-outline-white">
+            🔄 Retake Assessment
+          </a>
+          <a href="/learner/dashboard" class="btn btn-saffron btn-lg">
+            Return to Learner Dashboard <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <%- include('../partials/footer') %>
+
+</body>
+</html>
+

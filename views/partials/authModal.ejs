@@ -1,0 +1,88 @@
+<!-- ACCESSIBLE AUTHENTICATION MODAL -->
+<dialog id="auth-modal" class="auth-modal" aria-labelledby="auth-modal-title">
+  <div class="auth-modal-header">
+    <h3 id="auth-modal-title" class="auth-modal-title">Official Government Sign In</h3>
+    <button type="button" class="auth-close-btn" onclick="closeAuthModal()" aria-label="Close dialog">✕</button>
+  </div>
+
+  <div class="auth-modal-body">
+    <!-- Tab Switcher -->
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="tab-login" class="active" onclick="switchAuthTab('login')">Official Sign in</button>
+      <button type="button" id="tab-register" onclick="switchAuthTab('register')">Register Official</button>
+    </div>
+
+    <!-- 1. Sign In Form -->
+    <form id="login-form" onsubmit="return handleAuthModalLogin(event)">
+      <div class="field">
+        <label for="login-email">Official Email ID (@gov.in, @nic.in)</label>
+        <input id="login-email" type="email" required placeholder="learner@ossi.gov.in" value="learner@ossi.gov.in" autocomplete="username" />
+      </div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" required placeholder="Enter password" value="learner123" autocomplete="current-password" />
+      </div>
+
+      <button class="btn btn-saffron" type="submit" style="width:100%; margin-top:8px; padding:11px 20px;">
+        Sign in to iGOT Karmayogi <span class="btn-arrow">→</span>
+      </button>
+
+      <div class="error-msg" id="login-error"></div>
+
+      <!-- 1-Click Demo Login Fill -->
+      <div class="demo-buttons-box">
+        <div class="demo-title">⚡ Quick 1-Click Demo Login (Pre-seeded Accounts)</div>
+        <div class="demo-btn-group">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoCredentials('learner')" style="flex:1;">
+            👤 Demo Learner
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoCredentials('admin')" style="flex:1;">
+            🛡️ Demo Admin
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- 2. Registration Form -->
+    <form id="register-form" style="display:none;" onsubmit="return handleAuthModalRegister(event)">
+      <div class="field">
+        <label for="reg-name">Full Name</label>
+        <input id="reg-name" required placeholder="Dr. / Shri / Smt. Name" />
+      </div>
+
+      <div class="field">
+        <label for="reg-email">Official Email ID</label>
+        <input id="reg-email" type="email" required placeholder="name@ossi.gov.in" />
+      </div>
+
+      <div class="field">
+        <label for="reg-password">Create Password (min 6 characters)</label>
+        <input id="reg-password" type="password" required minlength="6" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="reg-designation">Designation</label>
+          <input id="reg-designation" placeholder="e.g. Deputy Director" required />
+        </div>
+        <div class="field">
+          <label for="reg-department">Office / Department</label>
+          <input id="reg-department" placeholder="e.g. NSSO (FOD)" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reg-experience">Years of Experience in Civil Service</label>
+        <input id="reg-experience" type="number" min="0" value="2" />
+      </div>
+
+      <button class="btn btn-saffron" type="submit" style="width:100%; margin-top:8px; padding:11px 20px;">
+        Create Official Account <span class="btn-arrow">→</span>
+      </button>
+
+      <div class="error-msg" id="register-error"></div>
+    </form>
+  </div>
+</dialog>
+

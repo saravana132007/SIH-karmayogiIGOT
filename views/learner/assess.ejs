@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { pageTitle: 'AI Competency Diagnostic Interview — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('../partials/navbar') %>
+
+  <div class="dashboard-wrapper">
+    <%- include('../partials/sidebar') %>
+
+    <main class="dashboard-main-content">
+      <%- include('../partials/flash') %>
+
+      <!-- Header Banner -->
+      <div class="dashboard-welcome-banner">
+        <div>
+          <span class="badge-domain" style="margin-bottom:8px; display:inline-block;">AI COMPETENCY INTERVIEW</span>
+          <h1 class="welcome-title">Diagnostic Competency Calibration</h1>
+          <p class="welcome-subtext">
+            Calibrated specifically for <strong><%= user.designation %></strong> in <strong><%= user.department %></strong> (<%= user.yearsExperience %> years experience).
+          </p>
+        </div>
+        <div class="welcome-actions">
+          <a href="/learner/assess?fresh=true" class="btn btn-outline-white btn-sm" onclick="return confirm('Generate a fresh set of AI diagnostic questions?')">
+            🔄 Regenerate Questions
+          </a>
+          <a href="/learner/dashboard" class="btn btn-outline-white btn-sm">← Back to Dashboard</a>
+        </div>
+      </div>
+
+      <!-- Interview Card -->
+      <div class="card-box" style="max-width: 880px; margin: 0 auto 40px;">
+        <div class="section-card-header" style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px;">
+          <div>
+            <h2 class="section-card-title">Role-Based Competency Evaluation</h2>
+            <p class="section-card-sub">
+              Select the option that best reflects your current practical working knowledge and administrative experience for each scenario.
+            </p>
+          </div>
+        </div>
+
+        <form action="/api/competency/ai-assess" method="POST" id="ai-assess-form">
+          <div class="quiz-questions-list">
+            <% 
+              const questionList = (typeof questions !== 'undefined' && questions) ? questions : [];
+              questionList.forEach((q, idx) => { 
+            %>
+              <div class="quiz-question-block" style="padding: 22px 0; border-bottom: 1px solid var(--border-subtle);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                  <span class="question-number-badge">
+                    QUESTION <%= idx + 1 %> OF <%= questionList.length %> • <%= typeof labelFor !== 'undefined' ? labelFor(q.domain) : q.domain %>
+                  </span>
+                  <input type="hidden" name="domain_<%= idx %>" value="<%= q.domain %>" />
+                </div>
+
+                <h3 class="question-prompt" style="font-size: 1.08rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; line-height: 1.5;">
+                  <%= q.question %>
+                </h3>
+
+                <div class="quiz-options-group" style="display: flex; flex-direction: column; gap: 8px;">
+                  <% (q.options || []).forEach((opt, optIdx) => { %>
+                    <label class="quiz-option-label" for="q_<%= idx %>_opt_<%= optIdx %>">
+                      <input 
+                        type="radio" 
+                        id="q_<%= idx %>_opt_<%= optIdx %>" 
+                        name="q_<%= idx %>" 
+                        value="<%= opt.score %>" 
+                        required 
+                      />
+                      <span class="option-text"><%= opt.text %></span>
+                    </label>
+                  <% }) %>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+
+          <div style="margin-top: 30px; display:flex; justify-content: space-between; align-items:center;">
+            <a href="/learner/dashboard" class="btn btn-outline-white">Cancel</a>
+            <button type="submit" class="btn btn-saffron btn-lg" onclick="return confirm('Submit responses to calibrate your competency profile?')">
+              Submit &amp; Recalculate Skill Gaps <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </main>
+  </div>
+
+  <%- include('../partials/footer') %>
+
+</body>
+</html>
+

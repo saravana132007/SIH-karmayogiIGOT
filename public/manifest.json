@@ -1,0 +1,21 @@
+{
+  "name": "OSSI Skill Intelligence Platform",
+  "short_name": "OSSI Skills",
+  "description": "AI-powered learning platform for India's Official Statistical System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#1B2A4A",
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

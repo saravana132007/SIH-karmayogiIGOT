@@ -1,0 +1,28 @@
+<% if (typeof success !== 'undefined' && success && success.length > 0) { %>
+  <div class="alert-banner alert-success" role="alert">
+    <div class="alert-icon">✓</div>
+    <div class="alert-content">
+      <% if (Array.isArray(success)) { %>
+        <%= success.join(' ') %>
+      <% } else { %>
+        <%= success %>
+      <% } %>
+    </div>
+    <button type="button" class="alert-close" onclick="this.parentElement.remove()" aria-label="Close alert">✕</button>
+  </div>
+<% } %>
+
+<% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+  <div class="alert-banner alert-danger" role="alert">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-content">
+      <% if (Array.isArray(error)) { %>
+        <%= error.join(' ') %>
+      <% } else { %>
+        <%= error %>
+      <% } %>
+    </div>
+    <button type="button" class="alert-close" onclick="this.parentElement.remove()" aria-label="Close alert">✕</button>
+  </div>
+<% } %>
+

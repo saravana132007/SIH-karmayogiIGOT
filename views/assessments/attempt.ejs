@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { pageTitle: `Taking: ${assessment.title} — iGOT Karmayogi` }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('../partials/navbar') %>
+
+  <div class="dashboard-wrapper">
+    <%- include('../partials/sidebar') %>
+
+    <main class="dashboard-main-content">
+      <%- include('../partials/flash') %>
+
+      <!-- Quiz Header Banner -->
+      <div class="dashboard-welcome-banner">
+        <div>
+          <span class="badge-domain" style="margin-bottom:8px; display:inline-block;"><%= labelFor(assessment.domain) %></span>
+          <h1 class="welcome-title"><%= assessment.title %></h1>
+          <p class="welcome-subtext">
+            Total Questions: <%= assessment.questions.length %> • Passing Benchmark: 60% • Source: <%= assessment.sourceName || 'Accredited Curriculum' %>
+          </p>
+        </div>
+        <div class="welcome-actions">
+          <a href="/assessments" class="btn btn-outline-white btn-sm">← Cancel Assessment</a>
+        </div>
+      </div>
+
+      <!-- Quiz Runner Card -->
+      <div class="card-box" style="max-width: 860px; margin: 0 auto;">
+        <form action="/assessments/<%= assessment._id %>/attempt" method="POST" id="assessment-form">
+          <div class="quiz-questions-list">
+            <% assessment.questions.forEach((q, idx) => { %>
+              <div class="quiz-question-block" style="padding: 24px 0; border-bottom: 1px solid var(--border-subtle);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+                  <span class="question-number-badge">QUESTION <%= idx + 1 %> OF <%= assessment.questions.length %></span>
+                  <button 
+                    type="button" 
+                    class="btn btn-outline-saffron btn-sm hint-btn" 
+                    onclick="fetchQuestionHint('<%= assessment._id %>', <%= idx %>)"
+                    id="hint-btn-<%= idx %>"
+                    style="font-size:0.75rem; padding:3px 10px;"
+                    title="Get a Socratic AI hint for this question"
+                  >
+                    💡 Hint
+                  </button>
+                </div>
+
+                <h3 class="question-prompt" style="font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 18px; line-height: 1.5;">
+                  <%= q.question %>
+                </h3>
+
+                <div class="quiz-options-group" style="display: flex; flex-direction: column; gap: 10px;">
+                  <% q.options.forEach((opt, optIdx) => { %>
+                    <label class="quiz-option-label" for="q_<%= idx %>_opt_<%= optIdx %>">
+                      <input 
+                        type="radio" 
+                        id="q_<%= idx %>_opt_<%= optIdx %>" 
+                        name="q_<%= idx %>" 
+                        value="<%= optIdx %>" 
+                        required 
+                      />
+                      <span class="option-text"><%= opt %></span>
+                    </label>
+                  <% }) %>
+                </div>
+
+                <!-- AI Socratic Hint Popover Box -->
+                <div id="hint-box-<%= idx %>" class="question-hint-popover" style="display:none; margin-top:14px; padding:12px 16px; background:#fffbeb; border-left:3.5px solid var(--saffron); border-radius:6px; font-size:0.88rem; color:var(--navy);">
+                  <div style="font-weight:700; font-size:0.75rem; color:#b45309; margin-bottom:4px; letter-spacing:0.04em;">💡 TUTOR HINT</div>
+                  <div id="hint-text-<%= idx %>" style="line-height:1.5;"></div>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+
+          <div class="quiz-submit-bar" style="margin-top: 30px; display:flex; justify-content: space-between; align-items:center;">
+            <a href="/assessments" class="btn btn-outline-white">Save &amp; Exit</a>
+            <button type="submit" class="btn btn-saffron btn-lg" onclick="return confirm('Ready to submit your answers for evaluation?')">
+              Submit Assessment Answers <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <%- include('../partials/footer') %>
+
+  <script>
+    async function fetchQuestionHint(assessmentId, questionIndex) {
+      const btn = document.getElementById(`hint-btn-${questionIndex}`);
+      const box = document.getElementById(`hint-box-${questionIndex}`);
+      const textElem = document.getElementById(`hint-text-${questionIndex}`);
+
+      box.style.display = 'block';
+      textElem.textContent = 'Consulting tutor for a hint...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`/api/assessments/${assessmentId}/hint`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ questionIndex })
+        });
+        const data = await res.json();
+        textElem.textContent = data.hint || "Take your time with this one — re-read the question carefully and eliminate the options you're least confident about.";
+      } catch (err) {
+        textElem.textContent = "Take your time with this one — re-read the question carefully and eliminate the options you're least confident about.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+
+</body>
+</html>
+

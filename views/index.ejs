@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <!-- 1. OFFICIAL GOVERNMENT TRICOLOR TOP BAR -->
+  <%- include('partials/govTopBar') %>
+
+  <!-- 2. MAIN iGOT PORTAL NAVIGATION -->
+  <%- include('partials/navbar') %>
+
+  <!-- 3. MISSION KARMAYOGI HERO SECTION -->
+  <main id="main-content">
+    <section class="hero-section" id="hero">
+      <!-- Background Ashoka Chakra Watermark -->
+      <svg class="hero-watermark" viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="50" cy="50" r="45" stroke-width="2"/>
+        <circle cx="50" cy="50" r="10" stroke-width="2"/>
+        <g stroke-width="1.5">
+          <line x1="50" y1="5" x2="50" y2="95" />
+          <line x1="5" y1="50" x2="95" y2="50" />
+          <line x1="18" y1="18" x2="82" y2="82" />
+          <line x1="18" y1="82" x2="82" y2="18" />
+          <line x1="7" y1="33" x2="93" y2="67" />
+          <line x1="7" y1="67" x2="93" y2="33" />
+          <line x1="33" y1="7" x2="67" y2="93" />
+          <line x1="33" y1="93" x2="67" y2="7" />
+        </g>
+      </svg>
+
+      <div class="hero-container">
+        <div class="hero-badge">
+          <span>🇮🇳</span>
+          <span>Mission Karmayogi Bharat • Official Statistical System</span>
+        </div>
+
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Empowering India's Civil Servants with <span class="accent">Role-Based Competencies</span>
+          </h1>
+          <p class="hero-subtitle">
+            National capacity building portal for statistical officers, survey researchers, and governance professionals across MoSPI, NSSO, and state directorates.
+          </p>
+
+          <!-- Hero Quick Search -->
+          <div class="hero-search-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 6px;">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="hero-search-input" id="hero-search-input" placeholder="Search official statistical courses, sampling, R, e-Office, data science..." />
+            <button type="button" class="btn btn-saffron btn-sm" onclick="handleHeroSearch()">
+              Search <span class="btn-arrow">→</span>
+            </button>
+          </div>
+
+          <!-- Hero Action CTAs -->
+          <div class="hero-actions">
+            <a href="/catalog" class="btn btn-saffron btn-lg">
+              Explore 100+ Accredited Courses <span class="btn-arrow">→</span>
+            </a>
+            <a href="/assessments" class="btn btn-outline-white btn-lg">
+              🎯 Take Skill Assessment
+            </a>
+          </div>
+        </div>
+
+        <!-- Real-Time Metrics Strip -->
+        <div class="hero-stats-grid">
+          <div class="stat-pill">
+            <div class="stat-pill-num">38.4L+</div>
+            <div class="stat-pill-label">Civil Servants Onboarded</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-num">1,240+</div>
+            <div class="stat-pill-label">Accredited CBPs</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-num">98.2%</div>
+            <div class="stat-pill-label">Course Completion Rate</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-num">100%</div>
+            <div class="stat-pill-label">FRAC Aligned</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KNOWLEDGE & CAPACITY HUBS -->
+    <section class="section-wrap" id="hubs-section">
+      <div class="section-header">
+        <div class="section-eyebrow">NATIONAL ECOSYSTEM</div>
+        <h2 class="section-title">Mission Karmayogi Knowledge Hubs</h2>
+        <p class="section-subtitle">
+          Six foundational pillars delivering end-to-end capacity building for Indian statistical and civil service cadres.
+        </p>
+      </div>
+
+      <div class="hubs-grid">
+        <div class="hub-card">
+          <div class="hub-icon">🎓</div>
+          <h3>Learning Hub</h3>
+          <p>Curated self-paced video modules, interactive assessments, and accredited certifications by NSSTA TPAC.</p>
+          <a href="/catalog" class="hub-link">Browse Learning Catalog →</a>
+        </div>
+        <div class="hub-card">
+          <div class="hub-icon">🎯</div>
+          <h3>Competency Hub</h3>
+          <p>Framework for Roles, Activities, and Competencies (FRAC) mapping individual roles to official skill standards.</p>
+          <a href="#frac-section" class="hub-link">Explore FRAC Matrix →</a>
+        </div>
+        <div class="hub-card">
+          <div class="hub-icon">👥</div>
+          <h3>Career &amp; Cadre Hub</h3>
+          <p>Career growth trajectories, promotion-linked milestone courses, and leadership development paths for ISS and SSS.</p>
+          <a href="/catalog?domain=managerial" class="hub-link">View Leadership Tracks →</a>
+        </div>
+        <div class="hub-card">
+          <div class="hub-icon">🌐</div>
+          <h3>Discussion &amp; Peer Hub</h3>
+          <p>Collaborative community forums connecting statistical officers across India for methodology exchange.</p>
+          <a href="/learner" class="hub-link">Join Practitioner Groups →</a>
+        </div>
+        <div class="hub-card">
+          <div class="hub-icon">⚡</div>
+          <h3>AI Assessment Engine</h3>
+          <p>Intelligent diagnostic question generation from official training materials and policy documents.</p>
+          <a href="/generator" class="hub-link">Generate Assessments →</a>
+        </div>
+        <div class="hub-card">
+          <div class="hub-icon">🛡️</div>
+          <h3>Governance &amp; Insights</h3>
+          <p>Real-time workforce readiness dashboards, predictive skill gap alerts, and training audit trails for leadership.</p>
+          <a href="/admin" class="hub-link">Access Leadership Portal →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED COURSES WITH PHOTOGRAPHIC COVERS -->
+    <section class="section-wrap" id="courses-section" style="background:#ffffff; border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);">
+      <div class="section-header" style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+        <div>
+          <div class="section-eyebrow">CONTINUOUS LEARNING</div>
+          <h2 class="section-title">Official Capacity Building Programmes</h2>
+          <p class="section-subtitle">
+            Curated training courses authored by the National Statistical Systems Training Academy (NSSTA).
+          </p>
+        </div>
+        <a href="/catalog" class="btn btn-primary btn-sm">
+          View All Courses <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Domain Interactive Pills -->
+      <div class="filter-tabs" role="tablist">
+        <button type="button" class="tab-btn active" onclick="filterCourses('')">🌐 All Domains</button>
+        <button type="button" class="tab-btn" onclick="filterCourses('statistical')">📊 Statistical Methods</button>
+        <button type="button" class="tab-btn" onclick="filterCourses('technical')">💻 Technical &amp; Data</button>
+        <button type="button" class="tab-btn" onclick="filterCourses('digitalGovernance')">🔒 Digital Governance</button>
+        <button type="button" class="tab-btn" onclick="filterCourses('managerial')">👔 Leadership &amp; Management</button>
+      </div>
+
+      <!-- Courses Grid Rendered dynamically -->
+      <div class="courses-grid" id="featured-courses-grid">
+        <div style="grid-column:1/-1; text-align:center; padding:40px; color:#64748b;">
+          Loading accredited courses from MongoDB Compass...
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FRAC COMPETENCY FRAMEWORK SECTION -->
+    <section class="section-wrap" id="frac-section">
+      <div class="section-header">
+        <div class="section-eyebrow">ROLE-BASED GOVERNANCE</div>
+        <h2 class="section-title">FRAC Competency Framework</h2>
+        <p class="section-subtitle">
+          Aligning every civil servant's competencies with required organizational outcomes under the National Programme for Civil Services Capacity Building.
+        </p>
+      </div>
+
+      <div class="frac-grid">
+        <div class="frac-card stat">
+          <h4>📊 Statistical Domain</h4>
+          <p style="font-size:0.86rem; color:#64748b; line-height:1.55;">
+            Mastery in probability sampling, survey estimation, index numbers, and national account calculations.
+          </p>
+          <div class="frac-pills">
+            <span class="frac-pill">Survey Sampling</span>
+            <span class="frac-pill">CPI / IIP Indices</span>
+            <span class="frac-pill">Time Series</span>
+            <span class="frac-pill">SNA Framework</span>
+          </div>
+        </div>
+
+        <div class="frac-card tech">
+          <h4>💻 Technical &amp; Data Domain</h4>
+          <p style="font-size:0.86rem; color:#64748b; line-height:1.55;">
+            Statistical computing in R and Python, big data processing, open APIs, and automated data pipelines.
+          </p>
+          <div class="frac-pills">
+            <span class="frac-pill">R Programming</span>
+            <span class="frac-pill">Python for Stats</span>
+            <span class="frac-pill">SQL Databases</span>
+            <span class="frac-pill">API Standards</span>
+          </div>
+        </div>
+
+        <div class="frac-card gov">
+          <h4>🔒 Digital Governance</h4>
+          <p style="font-size:0.86rem; color:#64748b; line-height:1.55;">
+            National data dissemination policies, e-Office management, data security protocols, and RTI compliance.
+          </p>
+          <div class="frac-pills">
+            <span class="frac-pill">NDAP Protocols</span>
+            <span class="frac-pill">e-Office Suite</span>
+            <span class="frac-pill">Cyber Defense</span>
+            <span class="frac-pill">Data Privacy</span>
+          </div>
+        </div>
+
+        <div class="frac-card mgmt">
+          <h4>👔 Leadership &amp; Ethics</h4>
+          <p style="font-size:0.86rem; color:#64748b; line-height:1.55;">
+            Evidence-based policy advice, statistical team leadership, project milestone management, and public integrity.
+          </p>
+          <div class="frac-pills">
+            <span class="frac-pill">Public Integrity</span>
+            <span class="frac-pill">Team Leadership</span>
+            <span class="frac-pill">Policy Advisory</span>
+            <span class="frac-pill">Conflict Resolution</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. NATIONAL PORTAL FOOTER -->
+  <%- include('partials/footer') %>
+
+  <!-- 8. ACCESSIBLE AUTH MODAL -->
+  <%- include('partials/authModal') %>
+
+  <!-- 9. COURSE LEARNING WORKSPACE & CERTIFICATION MODAL -->
+  <%- include('partials/coursePlayerModal') %>
+
+  <!-- SCRIPTS -->
+  <script src="/js/api.js"></script>
+  <script src="/js/courseImages.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    let allCourses = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadFeaturedCourses();
+    });
+
+    async function loadFeaturedCourses() {
+      const container = document.getElementById('featured-courses-grid');
+      try {
+        allCourses = await api('/courses');
+        renderCourses(allCourses);
+      } catch (err) {
+        container.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:30px; color:#dc2626;">
+            Unable to load courses (${err.message}). Ensure MongoDB Compass is running.
+          </div>`;
+      }
+    }
+
+    function renderCourses(courses) {
+      const container = document.getElementById('featured-courses-grid');
+      if (!courses || courses.length === 0) {
+        container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:#64748b;">No courses found in this domain.</div>`;
+        return;
+      }
+
+      const domainLabels = {
+        statistical: 'Statistical Methods',
+        technical: 'Technical & Data',
+        digitalGovernance: 'Digital Governance',
+        managerial: 'Leadership & Mgmt',
+      };
+
+      container.innerHTML = courses.map(course => {
+        const imgUrl = getCourseImageUrl(course);
+        const domainLabel = domainLabels[course.domain] || course.domain;
+        const domainClass = `domain-${course.domain || 'statistical'}`;
+        const level = course.level ? course.level.toUpperCase() : 'INTERMEDIATE';
+        const hours = course.durationHours || 12;
+
+        return `
+          <article class="igot-course-card">
+            <div class="course-image-wrapper">
+              <img 
+                src="${imgUrl}" 
+                alt="${course.title}" 
+                class="course-thumb" 
+                loading="lazy" 
+                onerror="handleCourseImageError(this, '${course.domain}')"
+              />
+              <div class="course-scrim"></div>
+              <span class="course-domain-pill ${domainClass}">${domainLabel}</span>
+              <span class="course-level-tag">Level: ${level}</span>
+            </div>
+            <div class="course-card-body">
+              <h3 class="course-card-title">${course.title}</h3>
+              <p class="course-card-desc">${course.description || 'Comprehensive training module aligned with MoSPI competency framework.'}</p>
+              <div class="course-meta-row">
+                <span class="course-rating">★ 4.8 (NSSTA)</span>
+                <span>⏱️ ${hours} hrs</span>
+              </div>
+            </div>
+            <div class="course-card-footer">
+              <button type="button" class="btn btn-saffron" style="width:100%;" onclick="enrollInCourse('${course._id || course.id}')">
+                Enrol Now <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterCourses(domain) {
+      document.querySelectorAll('.filter-tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (!domain) {
+        renderCourses(allCourses);
+      } else {
+        const filtered = allCourses.filter(c => c.domain === domain);
+        renderCourses(filtered);
+      }
+    }
+
+    function handleHeroSearch() {
+      const q = document.getElementById('hero-search-input').value.trim().toLowerCase();
+      if (!q) {
+        renderCourses(allCourses);
+        return;
+      }
+      const filtered = allCourses.filter(c => 
+        (c.title && c.title.toLowerCase().includes(q)) || 
+        (c.description && c.description.toLowerCase().includes(q)) ||
+        (c.domain && c.domain.toLowerCase().includes(q))
+      );
+      renderCourses(filtered);
+      const target = document.getElementById('courses-section');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

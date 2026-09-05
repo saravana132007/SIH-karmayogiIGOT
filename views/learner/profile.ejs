@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { pageTitle: 'My Career Profile — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('../partials/navbar') %>
+
+  <div class="dashboard-wrapper">
+    <%- include('../partials/sidebar') %>
+
+    <main class="dashboard-main-content">
+      <%- include('../partials/flash') %>
+
+      <div class="dashboard-welcome-banner">
+        <div>
+          <h1 class="welcome-title">My Official Career Profile</h1>
+          <p class="welcome-subtext">
+            Update your civil service designation, cadre, experience, and self-reported skill baselines.
+          </p>
+        </div>
+        <div class="welcome-actions">
+          <a href="/learner/dashboard" class="btn btn-outline-white btn-sm">← Back to Dashboard</a>
+        </div>
+      </div>
+
+      <div class="card-box" style="max-width: 800px; margin: 0 auto;">
+        <form action="/learner/profile" method="POST">
+          <h2 class="section-card-title" style="margin-bottom: 20px;">Civil Service Position Details</h2>
+
+          <div class="form-group">
+            <label for="name" class="form-label">Full Official Name</label>
+            <input type="text" id="name" class="form-control" value="<%= user.name %>" disabled style="background:#f1f5f9;" />
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Official Email</label>
+            <input type="email" id="email" class="form-control" value="<%= user.email %>" disabled style="background:#f1f5f9;" />
+          </div>
+
+          <div class="form-group">
+            <label for="designation" class="form-label">Designation *</label>
+            <input 
+              type="text" 
+              id="designation" 
+              name="designation" 
+              class="form-control" 
+              value="<%= user.designation %>" 
+              required 
+            />
+            <small class="form-hint">E.g., "Deputy Director, NSSO", "Assistant Director", "Investigator, FOD". Used by the skill-gap engine.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="department" class="form-label">Department / Directorate *</label>
+            <input 
+              type="text" 
+              id="department" 
+              name="department" 
+              class="form-control" 
+              value="<%= user.department %>" 
+              required 
+            />
+          </div>
+
+          <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="cadre" class="form-label">Cadre / Service</label>
+              <select id="cadre" name="cadre" class="form-control">
+                <option value="ISS" <%= user.cadre === 'ISS' ? 'selected' : '' %>>ISS (Indian Statistical Service)</option>
+                <option value="SSS" <%= user.cadre === 'SSS' ? 'selected' : '' %>>SSS (Subordinate Statistical Service)</option>
+                <option value="State Cadre" <%= user.cadre === 'State Cadre' ? 'selected' : '' %>>State DES Cadre</option>
+                <option value="Contractual" <%= user.cadre === 'Contractual' ? 'selected' : '' %>>Contractual / Specialist</option>
+                <option value="Other" <%= user.cadre === 'Other' ? 'selected' : '' %>>Other Civil Service</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="yearsExperience" class="form-label">Years of Experience</label>
+              <input 
+                type="number" 
+                id="yearsExperience" 
+                name="yearsExperience" 
+                class="form-control" 
+                min="0" 
+                max="50" 
+                value="<%= user.yearsExperience || 0 %>" 
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="careerGoal" class="form-label">Career Aspiration &amp; Learning Goal</label>
+            <textarea 
+              id="careerGoal" 
+              name="careerGoal" 
+              class="form-control" 
+              rows="3" 
+              placeholder="e.g. Lead large-scale household socio-economic surveys, specialize in national accounts estimation, or transition into big data analytics..."
+            ><%= user.careerGoal || '' %></textarea>
+          </div>
+
+          <hr style="margin: 30px 0; border: none; border-top: 1px solid var(--border-subtle);" />
+
+          <!-- SELF-REPORTED SKILLS SECTION -->
+          <h2 class="section-card-title">Self-Reported Competency Baselines (0–5)</h2>
+          <p class="section-card-sub" style="margin-bottom: 24px;">
+            <em>Note: These values seed your baseline competency profile. Completing accredited courses nudges these scores dynamically.</em>
+          </p>
+
+          <% 
+            const skillFields = [
+              { key: 'statistical', label: 'Statistical Methods (Sampling, Estimation, Surveys)', val: (user.currentSkills && user.currentSkills.statistical) || 0 },
+              { key: 'technical', label: 'Technical & Data Skills (R, Python, Data Cleaning, APIs)', val: (user.currentSkills && user.currentSkills.technical) || 0 },
+              { key: 'digitalGovernance', label: 'Digital Governance (e-Office, Cyber Security, Open Data)', val: (user.currentSkills && user.currentSkills.digitalGovernance) || 0 },
+              { key: 'managerial', label: 'Managerial & Leadership (Team Management, Policy, Ethics)', val: (user.currentSkills && user.currentSkills.managerial) || 0 }
+            ];
+          %>
+
+          <div class="skills-sliders-container">
+            <% skillFields.forEach(s => { %>
+              <div class="slider-row">
+                <div class="slider-header">
+                  <label for="skill_<%= s.key %>" class="slider-label"><strong><%= s.label %></strong></label>
+                  <span class="slider-value-badge" id="badge_<%= s.key %>"><%= Number(s.val).toFixed(1) %> / 5.0</span>
+                </div>
+                <input 
+                  type="range" 
+                  id="skill_<%= s.key %>" 
+                  name="skill_<%= s.key %>" 
+                  class="form-range" 
+                  min="0" 
+                  max="5" 
+                  step="0.5" 
+                  value="<%= s.val %>" 
+                  oninput="document.getElementById('badge_<%= s.key %>').textContent = Number(this.value).toFixed(1) + ' / 5.0'"
+                />
+                <div class="slider-ticks">
+                  <span>0 (Novice)</span>
+                  <span>1 (Basic)</span>
+                  <span>2 (Working)</span>
+                  <span>3 (Competent)</span>
+                  <span>4 (Advanced)</span>
+                  <span>5 (Expert)</span>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+
+          <div style="margin-top: 30px; display:flex; justify-content: flex-end; gap: 12px;">
+            <a href="/learner/dashboard" class="btn btn-outline-white">Cancel</a>
+            <button type="submit" class="btn btn-saffron btn-lg">
+              Save Profile &amp; Recalculate Gaps <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <%- include('../partials/footer') %>
+
+</body>
+</html>
+

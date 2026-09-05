@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { pageTitle: 'Register — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('../partials/navbar') %>
+
+  <main class="auth-page-wrapper">
+    <div class="auth-card-420" style="max-width: 520px;">
+      <!-- Ashoka Emblem SVG at Top -->
+      <div class="auth-card-header">
+        <svg class="auth-emblem-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" stroke="#1B2A4A" stroke-width="4"/>
+          <circle cx="50" cy="50" r="38" stroke="#F4A300" stroke-width="2" stroke-dasharray="3 2"/>
+          <circle cx="50" cy="50" r="14" fill="#1B2A4A"/>
+          <circle cx="50" cy="50" r="5" fill="#FF6B35"/>
+          <g stroke="#1B2A4A" stroke-width="2" stroke-linecap="round">
+            <line x1="50" y1="12" x2="50" y2="36"/>
+            <line x1="50" y1="64" x2="50" y2="88"/>
+            <line x1="12" y1="50" x2="36" y2="50"/>
+            <line x1="64" y1="50" x2="88" y2="50"/>
+          </g>
+        </svg>
+        <h1 class="auth-title">Create Official Account</h1>
+        <p class="auth-subtitle">Official Statistical System (OSS) Capacity Building Registration</p>
+      </div>
+
+      <!-- Flash messages -->
+      <%- include('../partials/flash') %>
+
+      <!-- Form -->
+      <form action="/register" method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="name" class="form-label">Full Name *</label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            class="form-control" 
+            placeholder="e.g. Anita Sharma" 
+            required 
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Official Email Address *</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            class="form-control" 
+            placeholder="e.g. anita.sharma@ossi.gov.in" 
+            required 
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Create Password *</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            class="form-control" 
+            placeholder="At least 6 characters" 
+            required 
+            minlength="6"
+            autocomplete="new-password"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="designation" class="form-label">Designation *</label>
+          <input 
+            type="text" 
+            id="designation" 
+            name="designation" 
+            class="form-control" 
+            placeholder="e.g. Deputy Director, NSSO" 
+            required 
+          />
+          <small class="form-hint">Used by the skill-gap engine to calibrate your target competency expectations.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="department" class="form-label">Department / Directorate *</label>
+          <input 
+            type="text" 
+            id="department" 
+            name="department" 
+            class="form-control" 
+            placeholder="e.g. National Sample Survey Office (NSSO)" 
+            required 
+          />
+        </div>
+
+        <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label for="cadre" class="form-label">Cadre / Service</label>
+            <select id="cadre" name="cadre" class="form-control">
+              <option value="ISS">ISS (Indian Statistical Service)</option>
+              <option value="SSS" selected>SSS (Subordinate Statistical Service)</option>
+              <option value="State Cadre">State DES Cadre</option>
+              <option value="Contractual">Contractual / Project Specialist</option>
+              <option value="Other">Other Civil Service</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="yearsExperience" class="form-label">Years of Experience</label>
+            <input 
+              type="number" 
+              id="yearsExperience" 
+              name="yearsExperience" 
+              class="form-control" 
+              min="0" 
+              max="50" 
+              value="3" 
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-saffron btn-block btn-lg" style="width:100%; margin-top:10px;">
+          Complete Registration <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <div class="auth-footer-links">
+        <span>Already have an account?</span>
+        <a href="/login" class="auth-link-bold">Sign In here</a>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+</body>
+</html>
+

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { pageTitle: (typeof title !== 'undefined' ? title : 'Privacy Policy') + ' — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light" style="min-height: 100vh; display: flex; flex-direction: column;">
+
+  <%- include('../partials/navbar') %>
+
+  <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 24px;">
+    <div class="card-box" style="max-width: 680px; width: 100%; text-align: center; padding: 48px 36px;">
+      <!-- Government Seal Placeholder -->
+      <div style="width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 50%; background: #fff7ed; border: 2px solid var(--saffron); display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+        🏛️
+      </div>
+
+      <span class="badge-domain" style="margin-bottom: 12px; display: inline-block;">OFFICIAL POLICY</span>
+      <h1 style="color: var(--navy); font-size: 1.8rem; font-weight: 800; margin-bottom: 14px;">
+        <%= typeof title !== 'undefined' ? title : 'Privacy Policy' %>
+      </h1>
+
+      <p style="color: var(--text); font-size: 0.98rem; line-height: 1.65; margin-bottom: 24px;">
+        This official policy document is currently being updated in alignment with the Digital Personal Data Protection (DPDP) Act and Mission Karmayogi governance directives.
+      </p>
+
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 24px; font-size: 0.88rem; color: var(--muted);">
+        This page is under development. Please contact the helpdesk at 
+        <a href="mailto:helpdesk@ossi-platform.gov.in" style="color: var(--saffron); font-weight: 600; text-decoration: none;">
+          helpdesk@ossi-platform.gov.in
+        </a> for queries.
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 16px; font-size: 0.78rem; color: var(--muted);">
+        <span>Last reviewed: June 2025</span>
+        <a href="/" class="btn btn-outline-saffron btn-sm">← Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+</body>
+</html>
+

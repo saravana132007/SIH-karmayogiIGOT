@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { pageTitle: 'Page Not Found — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('partials/navbar') %>
+
+  <main class="page-container" style="max-width: 680px; margin: 80px auto; text-align: center; padding: 0 20px;">
+    <div class="card-box" style="padding: 60px 40px;">
+      <div style="font-size: 4rem; margin-bottom: 12px;">🏛️</div>
+      <h1 style="font-size: 2.8rem; font-weight: 800; color: var(--navy); margin-bottom: 8px;">404</h1>
+      <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text); margin-bottom: 12px;">Official Resource Not Found</h2>
+      <p style="color: var(--muted); line-height: 1.6; margin-bottom: 24px;">
+        The requested portal endpoint does not exist or has been relocated within the Ministry of Statistics &amp; Programme Implementation digital infrastructure.
+      </p>
+      <div style="display:flex; justify-content:center; gap:12px;">
+        <a href="/" class="btn btn-saffron btn-lg">Return to Portal Home</a>
+        <a href="/catalog" class="btn btn-outline-white btn-lg">Browse Catalog</a>
+      </div>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+
+</body>
+</html>
+

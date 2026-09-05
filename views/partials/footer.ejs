@@ -1,0 +1,231 @@
+<!-- Full Government-Standard iGOT Karmayogi Footer (Three Bands) -->
+<footer class="igot-footer-wrapper" role="contentinfo">
+
+  <!-- =====================================================================
+       BAND 1 — MAIN FOOTER BODY (#1B2A4A)
+       ===================================================================== -->
+  <div class="footer-main">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1 — Brand & Mission -->
+      <div class="footer-col">
+        <!-- Top Brand Row: Ashoka Chakra SVG (28px) + iGOT Karmayogi -->
+        <div style="display:flex; align-items:center; gap:10px;">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewBox="0 0 100 100" width="28" height="28"
+               aria-label="Ashoka Chakra">
+            <circle cx="50" cy="50" r="48"
+                    fill="none" stroke="#F4A300" stroke-width="4"/>
+            <circle cx="50" cy="50" r="8"
+                    fill="#F4A300"/>
+            <circle cx="50" cy="50" r="4"
+                    fill="#1B2A4A"/>
+            <% for (let i = 0; i < 24; i++) { %>
+            <line x1="50" y1="50"
+                  x2="<%= (50 + 38 * Math.cos((i * 15 - 90) * Math.PI / 180)).toFixed(2) %>"
+                  y2="<%= (50 + 38 * Math.sin((i * 15 - 90) * Math.PI / 180)).toFixed(2) %>"
+                  stroke="#F4A300" stroke-width="1.5"
+                  stroke-linecap="round"/>
+            <% } %>
+          </svg>
+          <span style="font-size:1.1rem; font-weight:700; color:#FFFFFF; letter-spacing:0.02em;">iGOT Karmayogi</span>
+        </div>
+
+        <div style="color:#F4A300; font-size:0.8rem; letter-spacing:0.05em; text-transform:uppercase; font-weight:700; margin-top:6px;">
+          Skill Intelligence &amp; Learning Platform
+        </div>
+
+        <p class="footer-brand-text">
+          An initiative under Mission Karmayogi, empowering officials of India's Official Statistical System with AI-driven competency assessment and personalised learning.
+        </p>
+
+        <!-- Social / Contact Links Row -->
+        <div style="margin-top:16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+          <a href="mailto:helpdesk@ossi-platform.gov.in" title="Email Helpdesk" style="display:inline-flex; align-items:center; gap:6px; color:#A8B8D8; font-size:0.82rem; text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='#A8B8D8'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>helpdesk@ossi-platform.gov.in</span>
+          </a>
+          <a href="https://mospi.gov.in" target="_blank" rel="noopener noreferrer" title="MoSPI Official Portal" style="display:inline-flex; align-items:center; gap:6px; color:#A8B8D8; font-size:0.82rem; text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='#A8B8D8'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <span>mospi.gov.in</span>
+          </a>
+        </div>
+
+        <!-- NIC Logo / Hosted Tag -->
+        <div style="margin-top:18px;">
+          <span style="display:inline-flex; align-items:center; justify-content:center; padding:3px 10px; background:rgba(255,255,255,0.08); border-radius:4px; font-size:0.7rem; color:#A8B8D8; font-weight:600; border:1px solid rgba(255,255,255,0.15); letter-spacing:0.04em;">
+            Hosted by NIC
+          </span>
+        </div>
+      </div>
+
+      <!-- COLUMN 2 — Quick Links -->
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/catalog">Course Catalog</a></li>
+          <li><a href="/assessments">Assessments</a></li>
+
+          <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+            <% if (currentUser.role === 'learner') { %>
+              <li><a href="/learner/dashboard">My Dashboard</a></li>
+              <li><a href="/learner/profile">My Profile</a></li>
+            <% } else if (currentUser.role === 'admin') { %>
+              <li><a href="/admin/dashboard">Workforce Overview</a></li>
+              <li><a href="/generator">AI Generator</a></li>
+            <% } %>
+          <% } else { %>
+            <li><a href="/login">Sign In</a></li>
+            <li><a href="/register">Register</a></li>
+          <% } %>
+        </ul>
+      </div>
+
+      <!-- COLUMN 3 — About & Policies -->
+      <div class="footer-col">
+        <h4 class="footer-col-heading">About</h4>
+        <ul class="footer-links">
+          <li><a href="https://igotkarmayogi.gov.in" target="_blank" rel="noopener noreferrer">About iGOT Karmayogi</a></li>
+          <li><a href="https://dopt.gov.in" target="_blank" rel="noopener noreferrer">Mission Karmayogi</a></li>
+          <li><a href="https://mospi.gov.in" target="_blank" rel="noopener noreferrer">MoSPI</a></li>
+          <li><a href="https://nssta.gov.in" target="_blank" rel="noopener noreferrer">NSSTA</a></li>
+          <li><a href="https://nic.in" target="_blank" rel="noopener noreferrer">NIC</a></li>
+        </ul>
+
+        <h4 class="footer-col-heading" style="margin-top:22px;">Policies</h4>
+        <ul class="footer-links">
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><a href="/accessibility">Accessibility</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMN 4 — Helpdesk & Updates -->
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Helpdesk</h4>
+        <div class="footer-contact-box">
+          <div style="font-size:1rem; color:#ffffff; font-weight:600; display:flex; align-items:center; gap:6px;">
+            <span>📞</span> <span>1800-XXX-XXXX (Toll Free)</span>
+          </div>
+          <div style="font-size:0.8rem; color:#A8B8D8; margin-top:4px;">
+            Mon–Fri, 9:00 AM – 6:00 PM IST
+          </div>
+          <div style="font-size:0.82rem; color:#A8B8D8; margin-top:4px;">
+            ✉ helpdesk@ossi-platform.gov.in
+          </div>
+        </div>
+
+        <h4 class="footer-col-heading" style="margin-top:18px;">Platform Updates</h4>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="footer-update-date">[Jun 2025]</span>
+            <span style="color:#A8B8D8; font-size:0.82rem;">AI Assessment Generator launched</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="footer-update-date">[Apr 2025]</span>
+            <span style="color:#A8B8D8; font-size:0.82rem;">iGOT catalog sync integration added</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="footer-update-date">[Jan 2025]</span>
+            <span style="color:#A8B8D8; font-size:0.82rem;">Adaptive learning paths enabled</span>
+          </div>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="footer-newsletter" style="margin-top:20px;">
+          <label for="footer-email" style="display:block; color:#ffffff; font-size:0.78rem; font-weight:600; margin-bottom:6px; letter-spacing:0.04em;">
+            Stay Updated
+          </label>
+          <input type="email" id="footer-email" placeholder="Your email" aria-label="Your email address for platform updates" />
+          <button type="button" id="footer-subscribe-btn" class="footer-subscribe-btn">Subscribe</button>
+          <div id="footer-subscribe-success" class="footer-subscribe-success">Thank you! We'll keep you posted.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BAND 2 — GOVERNMENT COMPLIANCE BAR (#0F1E36)
+       ===================================================================== -->
+  <div class="footer-compliance">
+    <div class="footer-compliance-inner">
+      <!-- LEFT SIDE — Emblem row -->
+      <div style="display:flex; align-items:center; gap:8px; color:#6B7FA3; font-size:0.78rem; flex-wrap:wrap;">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 100 100" width="20" height="20"
+             aria-label="Ashoka Chakra">
+          <circle cx="50" cy="50" r="48"
+                  fill="none" stroke="#F4A300" stroke-width="4"/>
+          <circle cx="50" cy="50" r="8"
+                  fill="#F4A300"/>
+          <circle cx="50" cy="50" r="4"
+                  fill="#0F1E36"/>
+          <% for (let i = 0; i < 24; i++) { %>
+          <line x1="50" y1="50"
+                x2="<%= (50 + 38 * Math.cos((i * 15 - 90) * Math.PI / 180)).toFixed(2) %>"
+                y2="<%= (50 + 38 * Math.sin((i * 15 - 90) * Math.PI / 180)).toFixed(2) %>"
+                stroke="#F4A300" stroke-width="1.5"
+                stroke-linecap="round"/>
+          <% } %>
+        </svg>
+        <span>Government of India</span>
+        <span style="color:rgba(255,255,255,0.2);">|</span>
+        <span>Ministry of Statistics &amp; Programme Implementation</span>
+        <span style="color:rgba(255,255,255,0.2);">|</span>
+        <span>National Statistical Systems Training Academy</span>
+      </div>
+
+      <!-- RIGHT SIDE — Compliance badges -->
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="footer-badge">[GIGW Compliant]</span>
+        <span class="footer-badge">[WCAG 2.1 AA]</span>
+        <span class="footer-badge">[ISO 27001]</span>
+        <span class="footer-badge">[NIC Hosted]</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BAND 3 — COPYRIGHT BAR (#0A1628)
+       ===================================================================== -->
+  <div class="footer-copyright">
+    <div class="footer-copyright-inner">
+      <div>
+        &copy; <%= new Date().getFullYear() %> Skill Intelligence &amp; Learning Platform, OSS. All rights reserved.
+      </div>
+      <div>
+        Last updated: <%= new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) %>
+      </div>
+      <div>
+        Best viewed in Chrome, Firefox, Edge &middot; 1280&times;720 or higher
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+<!-- Inline Newsletter Script (Client-Side Only) -->
+<script>
+  (function() {
+    const btn = document.getElementById('footer-subscribe-btn');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const input = document.getElementById('footer-email');
+        if (!input || !input.value || !input.value.includes('@')) {
+          if (input) input.style.borderColor = '#E53E3E';
+          return;
+        }
+        input.style.borderColor = 'rgba(255,255,255,0.2)';
+        const success = document.getElementById('footer-subscribe-success');
+        if (success) success.style.display = 'block';
+        input.value = '';
+        this.disabled = true;
+        this.textContent = 'Subscribed ✓';
+        this.style.background = '#38A169';
+      });
+    }
+  })();
+</script>

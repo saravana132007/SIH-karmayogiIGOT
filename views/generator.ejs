@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { pageTitle: 'AI Assessment Generator — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('partials/navbar') %>
+
+  <div class="dashboard-wrapper">
+    <%- include('partials/sidebar') %>
+
+    <main class="dashboard-main-content">
+      <%- include('partials/flash') %>
+
+      <!-- Header Banner -->
+      <div class="dashboard-welcome-banner admin-banner">
+        <div>
+          <span class="badge-domain" style="margin-bottom:8px; display:inline-block;">ADMINISTRATIVE TOOL</span>
+          <h1 class="welcome-title">AI Assessment Question Generator</h1>
+          <p class="welcome-subtext">
+            Paste text from any government circular, manual, presentation, or video transcript to auto-generate diagnostic MCQs.
+          </p>
+        </div>
+        <div class="welcome-actions">
+          <a href="/admin/dashboard" class="btn btn-outline-white btn-sm">Workforce Dashboard</a>
+          <a href="/assessments" class="btn btn-outline-white btn-sm">Published Assessments</a>
+        </div>
+      </div>
+
+      <!-- Generated Questions Review Panel (shown upon success) -->
+      <% if (typeof generatedReview !== 'undefined' && generatedReview) { %>
+        <section class="card-box" style="border: 2px solid var(--success); margin-bottom: 28px; background: #f0fdf4;">
+          <div class="section-card-header" style="border-bottom: 1px solid #bbf7d0;">
+            <div>
+              <span class="badge-success" style="font-size:0.75rem; padding:3px 8px; border-radius:4px; font-weight:700;">✓ GENERATION REVIEW</span>
+              <h2 class="section-card-title" style="color: #166534; margin-top:4px;">
+                Generated <%= generatedReview.count %> Questions for "<%= generatedReview.title %>"
+              </h2>
+              <p class="section-card-sub" style="color:#15803d;">
+                The assessment has been validated and persisted to MongoDB Compass.
+              </p>
+            </div>
+            <a href="/assessments" class="btn btn-saffron btn-sm">View in Assessments List →</a>
+          </div>
+
+          <div class="review-questions-stack" style="display:flex; flex-direction:column; gap:16px; margin-top:16px;">
+            <% generatedReview.questions.forEach((q, idx) => { %>
+              <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:16px;">
+                <div style="font-size:0.8rem; font-weight:700; color:#64748b; margin-bottom:4px;">QUESTION <%= idx + 1 %></div>
+                <h4 style="color:var(--navy); font-size:1rem; margin-bottom:10px;"><%= q.question %></h4>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <% q.options.forEach((opt, optIdx) => { 
+                    const isCorrect = optIdx === q.correctIndex;
+                  %>
+                    <div style="padding:8px 12px; border-radius:6px; font-size:0.88rem; border:1.5px solid <%= isCorrect ? '#22c55e' : '#e2e8f0' %>; background:<%= isCorrect ? '#ecfdf5' : '#f8fafc' %>; font-weight:<%= isCorrect ? '700' : '400' %>; color:<%= isCorrect ? '#166534' : 'var(--text)' %>;">
+                      <%= isCorrect ? '✓ ' : '○ ' %><%= opt %> <%= isCorrect ? '(Correct Answer)' : '' %>
+                    </div>
+                  <% }) %>
+                </div>
+                <div style="font-size:0.82rem; color:var(--muted); margin-top:8px; font-style:italic;">
+                  <%= q.explanation %>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        </section>
+      <% } %>
+
+      <!-- Generator Form -->
+      <div class="card-box" style="max-width: 900px; margin: 0 auto 30px;">
+        <form action="/generator" method="POST" id="generator-form">
+          <h2 class="section-card-title">Assessment Metadata &amp; Source Content</h2>
+          <p class="section-card-sub" style="margin-bottom:20px;">
+            Configure the parameters for the natural language keyword extraction engine.
+          </p>
+
+          <div class="form-group">
+            <label for="title" class="form-label">Assessment Title *</label>
+            <input 
+              type="text" 
+              id="title" 
+              name="title" 
+              class="form-control" 
+              placeholder="e.g. NSSO 79th Round Household Survey Methodology Test" 
+              required 
+            />
+          </div>
+
+          <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="domain" class="form-label">Competency Domain *</label>
+              <select id="domain" name="domain" class="form-control" required>
+                <option value="statistical">Statistical Methods</option>
+                <option value="technical">Technical &amp; Data Skills</option>
+                <option value="digitalGovernance">Digital Governance</option>
+                <option value="managerial">Managerial &amp; Leadership</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sourceType" class="form-label">Source Document Type</label>
+              <select id="sourceType" name="sourceType" class="form-control">
+                <option value="document">Official Document / Circular</option>
+                <option value="presentation">Presentation / Slide Deck</option>
+                <option value="video">Video Lecture Transcript</option>
+                <option value="manual">Training Manual</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="sourceName" class="form-label">Source Name / File Reference</label>
+              <input 
+                type="text" 
+                id="sourceName" 
+                name="sourceName" 
+                class="form-control" 
+                placeholder="e.g. Survey_Instructions_Round79_Vol1.pdf" 
+              />
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <label for="questionCount" class="form-label" style="margin:0;">Number of Questions (1–15):</label>
+                <span id="count-display" style="font-weight:800; color:var(--saffron); font-size:1.1rem;">5</span>
+              </div>
+              <input 
+                type="range" 
+                id="questionCount" 
+                name="questionCount" 
+                class="form-range" 
+                min="1" 
+                max="15" 
+                value="5" 
+                oninput="document.getElementById('count-display').textContent = this.value" 
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label for="sourceText" class="form-label" style="margin:0;">Source Text *</label>
+              <button type="button" class="btn btn-outline-white btn-sm" onclick="pasteSampleText()">
+                📋 Load Official MoSPI Sample Text
+              </button>
+            </div>
+            <textarea 
+              id="sourceText" 
+              name="sourceText" 
+              class="form-control" 
+              rows="9" 
+              placeholder="Paste extracted text from circulars, technical guidelines, or survey methodology manuals here (minimum 80 characters, recommended 200+ characters)..." 
+              required
+            ></textarea>
+            <small class="form-hint">
+              The engine analyzes sentence structures, extracts key technical terms and numeric parameters, creates fill-in-the-blank questions, and constructs realistic distractors.
+            </small>
+          </div>
+
+          <div style="margin-top: 24px; display:flex; justify-content:flex-end;">
+            <button type="submit" class="btn btn-saffron btn-lg">
+              ⚡ Generate Assessment Questions <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Recently Created Assessments Table -->
+      <% if (recentAssessments && recentAssessments.length > 0) { %>
+        <div class="card-box" style="max-width: 900px; margin: 0 auto;">
+          <h3 class="section-card-title" style="margin-bottom:14px;">Recent Assessments Created</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Domain</th>
+                  <th>Questions</th>
+                  <th>Source</th>
+                  <th>Created</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentAssessments.forEach(a => { %>
+                  <tr>
+                    <td><strong><%= a.title %></strong></td>
+                    <td><span class="badge-domain"><%= labelFor(a.domain) %></span></td>
+                    <td><%= a.questions ? a.questions.length : 0 %> MCQs</td>
+                    <td><%= a.sourceType %></td>
+                    <td><%= new Date(a.createdAt).toLocaleDateString('en-IN') %></td>
+                    <td>
+                      <a href="/assessments/<%= a._id %>/attempt" class="btn btn-outline-saffron btn-sm">Preview</a>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <% } %>
+
+    </main>
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    function pasteSampleText() {
+      const sample = `The National Sample Survey Office operates under the Ministry of Statistics and Programme Implementation to carry out socio-economic surveys across India. In rural areas, the Census Village serves as the primary sampling unit, while in urban domains, the Urban Frame Survey block acts as the first-stage unit. Stratified sampling minimizes the design variance by grouping households into homogeneous economic strata. Surveyors must ensure complete non-sampling error documentation, adhere to strict data security protocols, and transmit validated electronic schedules directly into the Central Data Repository.`;
+      document.getElementById('sourceText').value = sample;
+      document.getElementById('title').value = 'NSSO Survey Methodology and Field Operations Evaluation';
+      document.getElementById('sourceName').value = 'NSSO_Field_Manual_Vol_1.pdf';
+    }
+  </script>
+</body>
+</html>

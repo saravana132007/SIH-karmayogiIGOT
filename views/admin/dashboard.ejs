@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { pageTitle: 'Workforce Overview — iGOT Karmayogi Admin' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('../partials/navbar') %>
+
+  <div class="dashboard-wrapper">
+    <%- include('../partials/sidebar') %>
+
+    <main class="dashboard-main-content">
+      <%- include('../partials/flash') %>
+
+      <!-- Header Banner -->
+      <div class="dashboard-welcome-banner admin-banner">
+        <div>
+          <h1 class="welcome-title">Workforce Skill Intelligence Overview</h1>
+          <p class="welcome-subtext">
+            Macro-level competency analytics, predictive training alerts, and cadre-wide capacity building metrics for MoSPI &amp; NSSTA leadership.
+          </p>
+        </div>
+        <div class="welcome-actions">
+          <a href="/generator" class="btn btn-saffron btn-sm">⚡ AI Question Generator</a>
+          <a href="/catalog" class="btn btn-outline-white btn-sm">Catalog Oversight</a>
+        </div>
+      </div>
+
+      <!-- STAT CARDS ROW -->
+      <div class="stats-overview-grid">
+        <div class="stat-card">
+          <div class="stat-icon-wrap icon-teal">👥</div>
+          <div class="stat-value"><%= totalOfficials %></div>
+          <div class="stat-label">Total Registered Officials</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap icon-gold">📑</div>
+          <div class="stat-value"><%= typeof profilesAssessed !== 'undefined' ? profilesAssessed : (typeof assessedProfilesCount !== 'undefined' ? assessedProfilesCount : 0) %></div>
+          <div class="stat-label">Competency Profiles Assessed</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap icon-danger">⚠️</div>
+          <div class="stat-value"><%= alerts.length %></div>
+          <div class="stat-label">Active Predictive Alerts</div>
+        </div>
+      </div>
+
+      <!-- PREDICTIVE ALERTS SECTION -->
+      <% if (alerts && alerts.length > 0) { %>
+        <section class="dashboard-section">
+          <h2 class="section-card-title" style="color:#e53e3e; display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+            🚨 Urgent Predictive Alerts (&gt;40% Workforce Gap Rate)
+          </h2>
+          <div class="predictive-alerts-stack">
+            <% alerts.forEach(alert => { %>
+              <div class="alert-banner alert-danger" style="margin-bottom:10px;">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-content">
+                  <strong><%= alert.label %>:</strong> <%= alert.message %> 
+                  <span style="font-size:0.84rem; display:block; margin-top:3px; opacity:0.9;">
+                    Affected: <strong><%= alert.affectedCount %></strong> out of <%= totalOfficials %> officials (<%= alert.percentage %>%)
+                  </span>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        </section>
+      <% } %>
+
+      <!-- WORKFORCE COMPETENCY SECTION -->
+      <section class="dashboard-section card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Average Workforce Competency Distribution</h2>
+            <p class="section-card-sub">Mean proficiency score (0–5.0) aggregated across all evaluated officials</p>
+          </div>
+        </div>
+
+        <div class="competency-bars-container">
+          <% 
+            const domainMeta = [
+              { key: 'statistical', label: 'Statistical Methods (Sampling, Estimation, NSSO Methodology)' },
+              { key: 'technical', label: 'Technical & Data Skills (R, Python, Data Quality)' },
+              { key: 'digitalGovernance', label: 'Digital Governance (e-Office, Cyber Security, Open Data)' },
+              { key: 'managerial', label: 'Managerial & Leadership (Administration, Policy, Ethics)' }
+            ];
+          %>
+          <% domainMeta.forEach(dm => { 
+            const avg = Number(workforceCompetency[dm.key] || 0);
+            const pct = Math.min(100, Math.round((avg / 5) * 100));
+          %>
+            <div class="competency-row">
+              <div class="competency-label-wrap">
+                <span class="competency-name"><%= dm.label %></span>
+                <span class="competency-score-text">
+                  <strong><%= avg.toFixed(2) %></strong> / 5.0
+                </span>
+              </div>
+              <div class="competency-track" title="Average: <%= avg.toFixed(2) %> / 5.0">
+                <div class="competency-fill-teal" style="width: <%= pct %>%;"></div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </section>
+
+      <!-- EMERGING SKILL NEEDS TABLE -->
+      <section class="dashboard-section card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Emerging Skill Requirements</h2>
+            <p class="section-card-sub">Ranked by count of civil servants with unresolved competency gaps</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Priority Rank</th>
+                <th>Competency Domain</th>
+                <th>Officials Requiring Training</th>
+                <th>Cadre Impact Rate</th>
+                <th>Recommended Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% emergingSkillNeeds.forEach((item, idx) => { 
+                const rate = totalOfficials > 0 ? Math.round((item.officialsWithGap / totalOfficials) * 100) : 0;
+              %>
+                <tr>
+                  <td><strong>#<%= idx + 1 %></strong></td>
+                  <td><strong><%= item.label %></strong></td>
+                  <td><%= item.officialsWithGap %> officials</td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <div class="progress-track-sm" style="width:100px;">
+                        <div class="progress-bar-saffron" style="width:<%= rate %>%;"></div>
+                      </div>
+                      <span><%= rate %>%</span>
+                    </div>
+                  </td>
+                  <td>
+                    <a href="/catalog?domain=<%= item.domain %>" class="btn btn-outline-saffron btn-sm">
+                      View Matching Courses
+                    </a>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TRAINING EFFECTIVENESS TABLE -->
+      <section class="dashboard-section card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Training Programme Effectiveness &amp; Completion Rates</h2>
+            <p class="section-card-sub">Monitoring enrolment adoption and accredited completions across courses</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Course Title</th>
+                <th>Accredited Provider</th>
+                <th>Domain</th>
+                <th>Enrolled</th>
+                <th>Completed</th>
+                <th>Completion Rate (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% trainingEffectiveness.forEach(t => { %>
+                <tr>
+                  <td><strong><%= t.title %></strong></td>
+                  <td>
+                    <span class="provider-badge provider-<%= t.provider.includes('NSSTA') ? 'nssta' : 'igot' %>">
+                      <%= t.provider %>
+                    </span>
+                  </td>
+                  <td><span class="badge-domain"><%= t.domain %></span></td>
+                  <td><%= t.enrolled %></td>
+                  <td><%= t.completed %></td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <div class="progress-track-sm" style="width:80px;">
+                        <div class="progress-bar-<%= t.completionRate >= 50 ? 'success' : 'saffron' %>" style="width:<%= t.completionRate %>%;"></div>
+                      </div>
+                      <strong><%= t.completionRate %>%</strong>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <!-- AI USAGE & OBSERVABILITY SECTION -->
+      <section class="dashboard-section card-box" id="ai-observability-section" style="border-top: 4px solid var(--saffron);">
+        <div class="section-card-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:1.4rem;">🤖</span>
+              <h2 class="section-card-title">AI System Telemetry &amp; Observability</h2>
+            </div>
+            <p class="section-card-sub">
+              Live performance metrics, latency benchmarks, and conversation intent telemetry from Anthropic Claude (claude-sonnet-4-6).
+            </p>
+          </div>
+          <span class="status-indicator-badge badge-success">Live Monitored</span>
+        </div>
+
+        <% 
+          const metrics = (typeof aiMetrics !== 'undefined' && aiMetrics) ? aiMetrics : {
+            totalToday: 0,
+            totalWeek: 0,
+            errorRate: 0,
+            totalAll: 0,
+            topIntents: [],
+            latencyByEndpoint: [],
+            topHints: []
+          };
+        %>
+        <!-- AI Stat Cards Row -->
+        <div class="stats-overview-grid" style="margin-bottom: 24px;">
+          <div class="stat-card">
+            <div class="stat-icon-wrap icon-gold">⚡</div>
+            <div class="stat-value"><%= metrics.totalToday %></div>
+            <div class="stat-label">AI Calls Today</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap icon-teal">📅</div>
+            <div class="stat-value"><%= metrics.totalWeek %></div>
+            <div class="stat-label">AI Calls This Week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap <%= Number(metrics.errorRate) > 5 ? 'icon-danger' : 'icon-success' %>">🎯</div>
+            <div class="stat-value"><%= metrics.errorRate %>%</div>
+            <div class="stat-label">AI Error Rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap icon-saffron">📊</div>
+            <div class="stat-value"><%= metrics.totalAll %></div>
+            <div class="stat-label">Total System Invocations</div>
+          </div>
+        </div>
+
+        <!-- Two Column: Intent SVG Bar Chart + Latency Breakdown -->
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; margin-bottom: 24px;">
+          <!-- Top 5 Chat Intents (Inline SVG Bar Chart) -->
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px;">
+            <h3 style="font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 4px;">
+              Top 5 Most-Asked Chat Intents
+            </h3>
+            <p style="font-size: 0.78rem; color: var(--muted); margin-bottom: 16px;">
+              Distribution of questions asked to Karmayogi Saathi
+            </p>
+
+            <% 
+              const maxIntentCount = metrics.topIntents.length > 0 
+                ? Math.max(...metrics.topIntents.map(i => i.count), 1) 
+                : 1;
+            %>
+
+            <% if (metrics.topIntents.length > 0) { %>
+              <svg viewBox="0 0 400 <%= metrics.topIntents.length * 48 %>" style="width:100%; height:auto;" aria-label="Top 5 chat intents chart">
+                <% metrics.topIntents.forEach((item, idx) => { 
+                  const y = idx * 48;
+                  const barWidth = Math.max(10, Math.round((item.count / maxIntentCount) * 230));
+                  const label = item.intent.replace(/_/g, ' ');
+                %>
+                  <!-- Intent Label -->
+                  <text x="0" y="<%= y + 18 %>" fill="#1B2A4A" font-size="12" font-family="'Inter', sans-serif" font-weight="600" text-transform="capitalize">
+                    <%= label %>
+                  </text>
+                  <!-- Background Track -->
+                  <rect x="130" y="<%= y + 6 %>" width="230" height="16" rx="4" fill="#e2e8f0" />
+                  <!-- Filled Bar (Saffron Gradient) -->
+                  <rect x="130" y="<%= y + 6 %>" width="<%= barWidth %>" height="16" rx="4" fill="#FF6B35" />
+                  <!-- Count Value -->
+                  <text x="370" y="<%= y + 18 %>" fill="#475569" font-size="11" font-family="'IBM Plex Mono', monospace" font-weight="700">
+                    <%= item.count %>
+                  </text>
+                <% }) %>
+              </svg>
+            <% } else { %>
+              <div style="text-align:center; padding: 30px 0; color: var(--muted); font-size: 0.85rem;">
+                No chat intents recorded yet today.
+              </div>
+            <% } %>
+          </div>
+
+          <!-- Average Latency by Endpoint -->
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px;">
+            <h3 style="font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 4px;">
+              Average Latency by Endpoint
+            </h3>
+            <p style="font-size: 0.78rem; color: var(--muted); margin-bottom: 16px;">
+              Response round-trip time in milliseconds (Claude API)
+            </p>
+
+            <% if (metrics.latencyByEndpoint.length > 0) { %>
+              <div class="table-responsive">
+                <table class="data-table" style="font-size:0.84rem;">
+                  <thead>
+                    <tr>
+                      <th>Endpoint</th>
+                      <th>Avg Latency</th>
+                      <th>Calls</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% metrics.latencyByEndpoint.forEach(l => { %>
+                      <tr>
+                        <td><code><%= l.endpoint %></code></td>
+                        <td>
+                          <span style="font-family:'IBM Plex Mono', monospace; font-weight:700; color:var(--navy);">
+                            <%= l.avgLatency %> ms
+                          </span>
+                        </td>
+                        <td><%= l.callCount %></td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            <% } else { %>
+              <div style="text-align:center; padding: 30px 0; color: var(--muted); font-size: 0.85rem;">
+                No latency telemetry logged yet.
+              </div>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Questions with Most Hint Requests -->
+        <div>
+          <h3 style="font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 4px;">
+            Questions with Highest Hint Requests
+          </h3>
+          <p style="font-size: 0.78rem; color: var(--muted); margin-bottom: 12px;">
+            Identifies complex questions where officials seek Socratic tutoring assistance
+          </p>
+
+          <% if (metrics.topHints.length > 0) { %>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Assessment Title</th>
+                    <th>Question #</th>
+                    <th>Hint Invocations</th>
+                    <th>Pedagogical Flag</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% metrics.topHints.forEach(h => { %>
+                    <tr>
+                      <td><strong><%= h.assessmentTitle %></strong></td>
+                      <td>Question <%= h.questionIndex %></td>
+                      <td>
+                        <span class="gap-value"><%= h.hintCount %> requests</span>
+                      </td>
+                      <td>
+                        <span class="priority-badge priority-medium">Review Curriculum Content</span>
+                      </td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div style="text-align:center; padding: 24px 0; color: var(--muted); font-size: 0.85rem;">
+              No question hint requests recorded yet.
+            </div>
+          <% } %>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <%- include('../partials/footer') %>
+
+</body>
+</html>
+

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { pageTitle: 'Skill Assessments — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <%- include('partials/navbar') %>
+
+  <div class="dashboard-wrapper">
+    <%- include('partials/sidebar') %>
+
+    <main class="dashboard-main-content">
+      <%- include('partials/flash') %>
+
+      <!-- Header -->
+      <div class="dashboard-welcome-banner">
+        <div>
+          <h1 class="welcome-title">Diagnostic Skill Assessments</h1>
+          <p class="welcome-subtext">
+            Standardized evaluations to test your technical competencies, measure domain mastery, and calibrate your FRAC profile.
+          </p>
+        </div>
+        <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'admin') { %>
+          <div class="welcome-actions">
+            <a href="/generator" class="btn btn-saffron btn-sm">⚡ Generate New MCQs</a>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Assessments Table -->
+      <div class="card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Available Official Assessments</h2>
+            <p class="section-card-sub">Choose a diagnostic module below to begin evaluation</p>
+          </div>
+        </div>
+
+        <% if (assessments && assessments.length > 0) { %>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Assessment Title</th>
+                  <th>Competency Domain</th>
+                  <th>Questions</th>
+                  <th>Source / Type</th>
+                  <th>Date Created</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% assessments.forEach(a => { %>
+                  <tr>
+                    <td>
+                      <strong style="color:var(--navy);"><%= a.title %></strong>
+                      <% if (a.sourceName) { %>
+                        <div style="font-size:0.75rem; color:var(--muted);"><%= a.sourceName %></div>
+                      <% } %>
+                    </td>
+                    <td>
+                      <span class="badge-domain"><%= labelFor(a.domain) %></span>
+                    </td>
+                    <td><%= a.questions ? a.questions.length : 0 %> MCQs</td>
+                    <td>
+                      <span style="font-size:0.8rem; text-transform:capitalize; color:var(--text);">
+                        <%= a.sourceType || 'manual' %>
+                      </span>
+                    </td>
+                    <td>
+                      <%= new Date(a.createdAt || Date.now()).toLocaleDateString('en-IN') %>
+                    </td>
+                    <td>
+                      <a href="/assessments/<%= a._id %>/attempt" class="btn btn-saffron btn-sm">
+                        Take Assessment <span class="btn-arrow">→</span>
+                      </a>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="empty-state-card" style="padding:50px;">
+            <div class="empty-icon">📝</div>
+            <h3>No assessments currently published</h3>
+            <p style="color:var(--muted); margin-top:6px;">Check back soon or generate one as an administrator.</p>
+          </div>
+        <% } %>
+      </div>
+    </main>
+  </div>
+
+  <%- include('partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { pageTitle: 'Learner Dashboard — iGOT Karmayogi OSS' }) %>
+</head>
+<body class="bg-light">
+
+  <!-- 1. TOP NAVBAR -->
+  <%- include('../partials/navbar') %>
+
+  <!-- 2. TWO-COLUMN LAYOUT -->
+  <div class="dashboard-wrapper">
+    <!-- LEFT SIDEBAR -->
+    <%- include('../partials/sidebar') %>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="dashboard-main-content">
+      <!-- FLASH MESSAGES -->
+      <%- include('../partials/flash') %>
+
+      <!-- Top Greeting Banner -->
+      <div class="dashboard-welcome-banner">
+        <div>
+          <h1 class="welcome-title">Welcome, <%= user.name %></h1>
+          <p class="welcome-subtext">
+            <%= user.designation %> • <%= user.department %> • <%= user.cadre %> Cadre
+          </p>
+        </div>
+        <div class="welcome-actions">
+          <a href="/learner/assess" class="btn btn-outline-white btn-sm">🎯 AI Reassess Competency</a>
+          <a href="/learner/profile" class="btn btn-outline-white btn-sm">Edit Career Profile</a>
+          <a href="/catalog" class="btn btn-saffron btn-sm">Browse Catalog <span class="btn-arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- TOP STAT ROW -->
+      <div class="stats-overview-grid">
+        <div class="stat-card">
+          <div class="stat-icon-wrap icon-gold">⏱️</div>
+          <div class="stat-value"><%= typeof learningHours !== 'undefined' ? learningHours : 0 %> <span class="stat-unit">hrs</span></div>
+          <div class="stat-label">Learning Hours Completed</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap icon-danger">🎯</div>
+          <div class="stat-value"><%= typeof openGapsCount !== 'undefined' ? openGapsCount : (typeof skillGaps !== 'undefined' && skillGaps ? skillGaps.length : 0) %></div>
+          <div class="stat-label">Open Competency Gaps</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap icon-saffron">📖</div>
+          <div class="stat-value"><%= typeof inProgressCount !== 'undefined' ? inProgressCount : (typeof inProgress !== 'undefined' && inProgress ? inProgress.length : 0) %></div>
+          <div class="stat-label">Courses In Progress</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap icon-success">🏆</div>
+          <div class="stat-value"><%= typeof completedCount !== 'undefined' ? completedCount : (typeof completed !== 'undefined' && completed ? completed.length : 0) %></div>
+          <div class="stat-label">Completed Certifications</div>
+        </div>
+      </div>
+
+      <!-- COMPETENCY PROFILE SECTION -->
+      <section class="dashboard-section card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Competency Profile &amp; Target Expectations</h2>
+            <p class="section-card-sub">
+              Evaluated against FRAC standard for <strong><%= user.designation %></strong> • Last assessed: <%= lastAssessedAt %>
+            </p>
+          </div>
+          <div class="competency-legend">
+            <span class="legend-item"><span class="legend-box fill-teal"></span> Current Assessed Level (0–5)</span>
+            <span class="legend-item"><span class="legend-line marker-saffron"></span> Role Target Marker</span>
+          </div>
+        </div>
+
+        <div class="competency-bars-container">
+          <% 
+            const domains = [
+              { key: 'statistical', name: 'Statistical Methods' },
+              { key: 'technical', name: 'Technical & Data Skills' },
+              { key: 'digitalGovernance', name: 'Digital Governance' },
+              { key: 'managerial', name: 'Managerial & Leadership' }
+            ];
+          %>
+          <% domains.forEach(d => { 
+            const score = domainScores[d.key] || 0;
+            const target = targetProfile[d.key] || 3.0;
+            const scorePct = Math.min(100, Math.round((score / 5) * 100));
+            const targetPct = Math.min(100, Math.round((target / 5) * 100));
+          %>
+            <div class="competency-row">
+              <div class="competency-label-wrap">
+                <span class="competency-name"><%= d.name %></span>
+                <span class="competency-score-text">
+                  <strong><%= Number(score).toFixed(1) %></strong> / 5.0 
+                  <span class="target-sub">(Target: <%= Number(target).toFixed(1) %>)</span>
+                </span>
+              </div>
+              <div class="competency-track" title="Assessed: <%= score.toFixed(1) %> | Target: <%= target.toFixed(1) %>">
+                <!-- Current Fill (Teal) -->
+                <div class="competency-fill-teal" style="width: <%= scorePct %>%;"></div>
+                <!-- Saffron Vertical Target Marker -->
+                <div class="competency-target-marker" style="left: <%= targetPct %>%;" title="Target: <%= target.toFixed(1) %>"></div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </section>
+
+      <!-- SKILL GAPS TABLE -->
+      <section class="dashboard-section card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Identified Competency Gaps</h2>
+            <p class="section-card-sub">Prioritized training needs calculated automatically by the skill-gap engine</p>
+          </div>
+        </div>
+
+        <% if (skillGaps && skillGaps.length > 0) { %>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Competency Domain</th>
+                  <th>Current Level</th>
+                  <th>Target Level</th>
+                  <th>Identified Gap</th>
+                  <th>Priority Level</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% skillGaps.forEach(g => { %>
+                  <tr>
+                    <td><strong><%= g.label %></strong></td>
+                    <td><%= Number(g.currentLevel).toFixed(1) %> / 5.0</td>
+                    <td><%= Number(g.targetLevel).toFixed(1) %> / 5.0</td>
+                    <td><span class="gap-value">+<%= Number(g.gap).toFixed(1) %></span></td>
+                    <td>
+                      <span class="priority-badge priority-<%= g.priority %>">
+                        <%= g.priority.toUpperCase() %>
+                      </span>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="empty-state-card">
+            <div class="empty-icon">✓</div>
+            <h4>No Active Competency Gaps</h4>
+            <p>Your assessed profile meets or exceeds target expectations across all 4 domains!</p>
+          </div>
+        <% } %>
+      </section>
+
+      <!-- AI LEARNING PATH NARRATOR -->
+      <% if (typeof learningPathNarrative !== 'undefined' && learningPathNarrative) { %>
+        <section class="dashboard-section card-box" style="background:#fffdf7; border-left: 5px solid var(--saffron); padding: 20px 26px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+            <span style="font-size:0.75rem; font-weight:800; color:var(--saffron); letter-spacing:0.06em; text-transform:uppercase;">
+              🤖 Your Personalised Learning Path (AI Generated)
+            </span>
+            <span style="font-size:0.72rem; color:var(--muted);">Calibrated for <%= user.name %></span>
+          </div>
+          <p style="font-size:1rem; color:var(--navy); font-weight:500; line-height:1.65; margin:0;">
+            <%= learningPathNarrative %>
+          </p>
+        </section>
+      <% } %>
+
+      <!-- RECOMMENDED COURSES SECTION -->
+      <section class="dashboard-section card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Recommended Capacity Building Courses</h2>
+            <p class="section-card-sub">Accredited courses matched to close your specific high-priority skill gaps</p>
+          </div>
+        </div>
+
+        <% if (recommended && recommended.length > 0) { %>
+          <div class="courses-card-grid">
+            <% recommended.forEach(enrollment => { 
+              const c = enrollment.course;
+              if (!c) return;
+            %>
+              <div class="course-enrollment-card">
+                <div class="course-card-top">
+                  <span class="provider-badge provider-<%= c.provider.includes('NSSTA') ? 'nssta' : 'igot' %>">
+                    <%= c.provider %>
+                  </span>
+                  <span class="level-chip level-<%= c.level %>"><%= c.level.toUpperCase() %></span>
+                  <span class="duration-chip">⏱️ <%= c.durationHours %> hrs</span>
+                </div>
+                <h3 class="course-title"><%= c.title %></h3>
+                <p class="course-desc"><%= c.description %></p>
+                <div class="course-match-reason">
+                  <em><%= enrollment.matchReason || 'Matches your competency roadmap' %></em>
+                </div>
+                <div class="course-card-action">
+                  <form action="/learner/enroll/<%= c._id %>" method="POST">
+                    <button type="submit" class="btn btn-saffron btn-sm btn-block">
+                      Enrol Now <span class="btn-arrow">→</span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="empty-state-card">
+            <p>No active recommendations right now. <a href="/catalog">Browse our complete course catalog</a>.</p>
+          </div>
+        <% } %>
+      </section>
+
+      <!-- IN PROGRESS COURSES SECTION -->
+      <section class="dashboard-section card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Courses In Progress (<%= inProgress.length %>)</h2>
+            <p class="section-card-sub">Active training tracks in your official portfolio</p>
+          </div>
+        </div>
+
+        <% if (inProgress && inProgress.length > 0) { %>
+          <div class="courses-card-grid">
+            <% inProgress.forEach(enrollment => { 
+              const c = enrollment.course;
+              if (!c) return;
+              const pct = enrollment.progressPercent || 0;
+            %>
+              <div class="course-enrollment-card">
+                <div class="course-card-top">
+                  <span class="provider-badge provider-<%= c.provider.includes('NSSTA') ? 'nssta' : 'igot' %>">
+                    <%= c.provider %>
+                  </span>
+                  <span class="level-chip level-<%= c.level %>"><%= c.level.toUpperCase() %></span>
+                  <span class="duration-chip">⏱️ <%= c.durationHours %> hrs</span>
+                </div>
+                <h3 class="course-title"><%= c.title %></h3>
+                <p class="course-desc"><%= c.description %></p>
+                
+                <!-- Progress bar -->
+                <div class="progress-container">
+                  <div class="progress-labels">
+                    <span>Progress</span>
+                    <strong><%= pct %>%</strong>
+                  </div>
+                  <div class="progress-track-sm">
+                    <div class="progress-bar-saffron" style="width: <%= pct %>%;"></div>
+                  </div>
+                </div>
+
+                <div class="course-card-action" style="display:flex; gap:8px;">
+                  <form action="/learner/complete/<%= enrollment._id %>" method="POST" style="flex:1;">
+                    <button type="submit" class="btn btn-success btn-sm btn-block">
+                      ✓ Mark Complete (+0.25)
+                    </button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="empty-state-card">
+            <p>You have no courses in progress. Enrol in a recommended course above to get started!</p>
+          </div>
+        <% } %>
+      </section>
+
+      <!-- COMPLETED CERTIFICATIONS SECTION -->
+      <section class="dashboard-section card-box">
+        <div class="section-card-header">
+          <div>
+            <h2 class="section-card-title">Completed Certifications &amp; Accreditations (<%= completed.length %>)</h2>
+            <p class="section-card-sub">Verified achievements that have permanently elevated your civil service competency standing</p>
+          </div>
+        </div>
+
+        <% if (completed && completed.length > 0) { %>
+          <div class="completed-list">
+            <% completed.forEach(enrollment => { 
+              const c = enrollment.course;
+              if (!c) return;
+            %>
+              <div class="completed-item-row">
+                <div class="completed-item-info">
+                  <h4 class="completed-title"><%= c.title %></h4>
+                  <div class="completed-meta">
+                    <span>Accredited by <strong><%= c.provider %></strong></span> • 
+                    <span>Domain: <%= c.domain %></span> • 
+                    <span>Completed on <%= new Date(enrollment.completedAt || enrollment.updatedAt).toLocaleDateString('en-IN') %></span>
+                    <% if (enrollment.certificateId) { %>
+                      • <span class="cert-id-tag">ID: <%= enrollment.certificateId %></span>
+                    <% } %>
+                  </div>
+                </div>
+                <div class="completed-badge-pill">
+                  ✓ Certified
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="empty-state-card">
+            <p>No completed certifications yet. Complete in-progress courses to earn your official accreditations.</p>
+          </div>
+        <% } %>
+      </section>
+
+      <!-- AI VIRTUAL ASSISTANT CHAT BOX -->
+      <section class="dashboard-section card-box chat-assistant-card" id="assistant-box">
+        <div class="section-card-header">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="assistant-avatar">🤖</div>
+            <div>
+              <h2 class="section-card-title">AI Virtual Learning Assistant</h2>
+              <p class="section-card-sub">Ask questions about your learning path, competency gaps, or iGOT/NSSTA accreditation</p>
+            </div>
+          </div>
+          <span class="online-indicator">● Online</span>
+        </div>
+
+        <div class="chat-messages-scroll" id="chat-messages">
+          <div class="chat-bubble bot-bubble">
+            Namaste <%= user.name %>! I am your AI Learning Advisor for the Official Statistical System. How may I assist your professional development today?
+          </div>
+        </div>
+
+        <form id="assistant-form" class="chat-input-row" onsubmit="handleChatSubmit(event)">
+          <input 
+            type="text" 
+            id="chat-input" 
+            class="form-control" 
+            placeholder="Type a question (e.g., 'What is my top skill gap?', 'Explain iGOT sync', 'How do I earn certificates?')..." 
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn-saffron" id="chat-send-btn">
+            Send <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 3. FOOTER -->
+  <%- include('../partials/footer') %>
+
+  <!-- CLIENT-SIDE CHAT SCRIPT -->
+  <script src="/js/api.js"></script>
+  <script>
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      const container = document.getElementById('chat-messages');
+
+      // Append user bubble (right aligned teal)
+      const userBubble = document.createElement('div');
+      userBubble.className = 'chat-bubble user-bubble';
+      userBubble.textContent = msg;
+      container.appendChild(userBubble);
+      input.value = '';
+      container.scrollTop = container.scrollHeight;
+
+      // Temporary loading bubble
+      const loadingBubble = document.createElement('div');
+      loadingBubble.className = 'chat-bubble bot-bubble';
+      loadingBubble.textContent = 'Thinking...';
+      container.appendChild(loadingBubble);
+      container.scrollTop = container.scrollHeight;
+
+      try {
+        const resp = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+        const data = await resp.json();
+        loadingBubble.textContent = data.reply || data.answer || 'Thank you for your question.';
+      } catch (err) {
+        loadingBubble.textContent = 'Sorry, could not connect to the learning advisor service right now.';
+      }
+
+      container.scrollTop = container.scrollHeight;
+    }
+  </script>
+
+  <!-- FLOATING KARMAYOGI SAATHI WIDGET -->
+  <%- include('../partials/chat_widget') %>
+
+</body>
+</html>
+

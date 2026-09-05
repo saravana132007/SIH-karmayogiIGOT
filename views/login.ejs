@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <div class="login-page-wrap">
+    <!-- 1. OFFICIAL GOV TOP BAR -->
+    <%- include('partials/govTopBar') %>
+
+    <!-- 2. MAIN SPLIT LOGIN CONTAINER -->
+    <main class="login-split-container">
+      <!-- Left Panel: Official Mission Karmayogi Info -->
+      <div class="login-brand-panel">
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+            <!-- Ashoka Emblem SVG -->
+            <svg width="44" height="52" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="50" cy="40" r="28" fill="#ffffff" opacity="0.15"/>
+              <path d="M50 15 C45 25, 30 35, 30 55 C30 75, 45 85, 50 95 C55 85, 70 75, 70 55 C70 35, 55 25, 50 15 Z" fill="#ffffff"/>
+              <circle cx="50" cy="55" r="14" fill="#1b365d"/>
+              <circle cx="50" cy="55" r="12" stroke="#f2994a" stroke-width="2" fill="none"/>
+              <circle cx="50" cy="55" r="3" fill="#f2994a"/>
+              <path d="M25 98 L75 98 L70 108 L30 108 Z" fill="#f2994a"/>
+            </svg>
+            <div>
+              <div style="font-size:1.5rem; font-weight:800; color:#ffffff; line-height:1.1;">
+                iGOT <span style="color:var(--igot-saffron);">कर्मयोगी</span>
+              </div>
+              <div style="font-size:0.75rem; color:#94a3b8; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-top:2px;">
+                Official Statistical System (OSS)
+              </div>
+            </div>
+          </div>
+
+          <h1 class="login-brand-title">
+            National Capacity Building <span>Intelligence</span>
+          </h1>
+          <p class="login-brand-desc">
+            Single-sign-on access for civil servants, statistical officers, and administrative leaders across MoSPI, NSSO, and state statistical directorates.
+          </p>
+
+          <div class="login-feature-list">
+            <div class="login-feature-item">
+              <div class="login-feature-icon">📊</div>
+              <div>
+                <strong>Official Statistical Methods &amp; Sampling</strong>
+                <div style="font-size:0.8rem; color:#94a3b8;">Accredited curricula by NSSTA TPAC</div>
+              </div>
+            </div>
+            <div class="login-feature-item">
+              <div class="login-feature-icon">🎯</div>
+              <div>
+                <strong>FRAC Competency Framework</strong>
+                <div style="font-size:0.8rem; color:#94a3b8;">Personalized skill gap assessment &amp; career pathways</div>
+              </div>
+            </div>
+            <div class="login-feature-item">
+              <div class="login-feature-icon">📜</div>
+              <div>
+                <strong>Government Verifiable Credentials</strong>
+                <div style="font-size:0.8rem; color:#94a3b8;">Digitally signed civil service certificates</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:40px; border-top:1px solid rgba(255,255,255,0.15); padding-top:20px;">
+          <div style="font-size:0.84rem; color:#ffd08a; font-style:italic;">
+            "Transitioning civil servants from 'Rule-based' to 'Role-based' governance."
+          </div>
+          <div style="font-size:0.72rem; color:#94a3b8; margin-top:4px;">
+            — National Programme for Civil Services Capacity Building (NPCSCB)
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Authentication Forms -->
+      <div class="login-form-panel">
+        <!-- Auth Tabs -->
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="page-tab-login" class="active" onclick="switchPageAuthTab('login')">Official Sign in</button>
+          <button type="button" id="page-tab-register" onclick="switchPageAuthTab('register')">Register Official</button>
+        </div>
+
+        <!-- 1. Sign In Form -->
+        <form id="page-login-form" onsubmit="return handlePageLogin(event)">
+          <div class="field">
+            <label for="page-login-email">Official Email ID (@gov.in, @nic.in)</label>
+            <input id="page-login-email" type="email" required placeholder="learner@ossi.gov.in" value="learner@ossi.gov.in" autocomplete="username" />
+          </div>
+
+          <div class="field">
+            <label for="page-login-password">Password</label>
+            <input id="page-login-password" type="password" required placeholder="Enter your password" value="learner123" autocomplete="current-password" />
+          </div>
+
+          <button class="btn btn-saffron" type="submit" style="width:100%; margin-top:8px; padding:12px 20px; font-size:1rem;">
+            Sign in to iGOT Karmayogi <span class="btn-arrow">→</span>
+          </button>
+
+          <div class="error-msg" id="page-login-error"></div>
+
+          <!-- Quick 1-Click Demo Login Box -->
+          <div class="demo-buttons-box">
+            <div class="demo-title">⚡ Quick 1-Click Demo Login (Pre-seeded Accounts)</div>
+            <div class="demo-btn-group">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="fillPageDemo('learner')" style="flex:1;">
+                👤 Demo Learner
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="fillPageDemo('admin')" style="flex:1;">
+                🛡️ Demo Admin
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- 2. Register Form -->
+        <form id="page-register-form" style="display:none;" onsubmit="return handlePageRegister(event)">
+          <div class="field">
+            <label for="page-reg-name">Full Name</label>
+            <input id="page-reg-name" required placeholder="Dr. / Shri / Smt. Name" />
+          </div>
+
+          <div class="field">
+            <label for="page-reg-email">Official Email ID</label>
+            <input id="page-reg-email" type="email" required placeholder="name@ossi.gov.in" />
+          </div>
+
+          <div class="field">
+            <label for="page-reg-password">Create Password (min 6 characters)</label>
+            <input id="page-reg-password" type="password" required minlength="6" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="page-reg-designation">Designation</label>
+              <input id="page-reg-designation" placeholder="e.g. Deputy Director" required />
+            </div>
+            <div class="field">
+              <label for="page-reg-department">Office / Department</label>
+              <input id="page-reg-department" placeholder="e.g. NSSO / MoSPI" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="page-reg-experience">Years of Experience in Civil Service</label>
+            <input id="page-reg-experience" type="number" min="0" value="2" />
+          </div>
+
+          <button class="btn btn-saffron" type="submit" style="width:100%; margin-top:8px; padding:12px 20px; font-size:1rem;">
+            Create Official Account <span class="btn-arrow">→</span>
+          </button>
+
+          <div class="error-msg" id="page-register-error"></div>
+        </form>
+      </div>
+    </main>
+
+    <!-- 3. FOOTER -->
+    <%- include('partials/footer') %>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getUser();
+      if (user) {
+        window.location.href = user.role === 'admin' ? '/admin' : '/learner';
+      }
+    });
+
+    function switchPageAuthTab(tab) {
+      document.getElementById('page-tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('page-tab-register').classList.toggle('active', tab === 'register');
+      document.getElementById('page-login-form').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('page-register-form').style.display = tab === 'register' ? 'block' : 'none';
+    }
+
+    function fillPageDemo(role) {
+      switchPageAuthTab('login');
+      if (role === 'learner') {
+        document.getElementById('page-login-email').value = 'learner@ossi.gov.in';
+        document.getElementById('page-login-password').value = 'learner123';
+      } else {
+        document.getElementById('page-login-email').value = 'admin@ossi.gov.in';
+        document.getElementById('page-login-password').value = 'admin123';
+      }
+    }
+
+    async function handlePageLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('page-login-error');
+      errEl.textContent = '';
+      const email = document.getElementById('page-login-email').value.trim();
+      const password = document.getElementById('page-login-password').value;
+
+      try {
+        const { token, user } = await api('/auth/login', {
+          method: 'POST',
+          body: { email, password },
+        });
+        setSession(token, user);
+        window.location.href = user.role === 'admin' ? '/admin' : '/learner';
+      } catch (err) {
+        errEl.textContent = err.message || 'Sign in failed. Check your official credentials.';
+      }
+      return false;
+    }
+
+    async function handlePageRegister(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('page-register-error');
+      errEl.textContent = '';
+      const payload = {
+        name: document.getElementById('page-reg-name').value.trim(),
+        email: document.getElementById('page-reg-email').value.trim(),
+        password: document.getElementById('page-reg-password').value,
+        designation: document.getElementById('page-reg-designation').value.trim(),
+        department: document.getElementById('page-reg-department').value.trim(),
+        yearsExperience: Number(document.getElementById('page-reg-experience').value) || 0,
+      };
+
+      try {
+        const { token, user } = await api('/auth/register', {
+          method: 'POST',
+          body: payload,
+        });
+        setSession(token, user);
+        window.location.href = '/learner';
+      } catch (err) {
+        errEl.textContent = err.message || 'Registration failed. Please check your details.';
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
