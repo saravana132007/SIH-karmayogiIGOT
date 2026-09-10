@@ -33,5 +33,39 @@ router.get('/catalog', async (req, res) => {
   }
 });
 
+const { Assessment } = require('../../models/Assessment');
+
+// GET /courses/:courseId/quiz - open course MCQ quiz directly
+router.get('/courses/:courseId/quiz', async (req, res) => {
+  try {
+    const { courseId } = req.params;
+    const course = await Course.findById(courseId);
+    if (!course) {
+      req.flash('error', 'Course not found.');
+      return res.redirect('/catalog');
+    }
+
+    // Find assessment specifically linked to this course
+    let assessment = await Assessment.findOne({ linkedCourse: course._id });
+    if (!assessment) {
+      assessment = await Assessment.findOne({ title: new RegExp(course.title, 'i') });
+    }
+    if (!assessment) {
+      assessment = await Assessment.findOne({ domain: course.domain });
+    }
+
+    if (!assessment) {
+      req.flash('error', `No diagnostic MCQ assessment currently configured for "${course.title}".`);
+      return res.redirect('/catalog');
+    }
+
+    return res.redirect(`/assessments/${assessment._id}/attempt`);
+  } catch (err) {
+    console.error('[Course Quiz Route Error]:', err);
+    req.flash('error', 'Unable to open course quiz.');
+    res.redirect('/catalog');
+  }
+});
+
 module.exports = router;
 

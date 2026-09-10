@@ -25,9 +25,40 @@ const INTENT_HINTS = {
 };
 
 /**
- * Classify intent of user query with a lightweight Claude call.
+ * Fast local rule-based intent classifier.
+ */
+function localClassify(msg) {
+  const m = (msg || '').toLowerCase();
+  if (/\b(hi|hello|hey|namaste|pranam|greetings|good\s*(morning|afternoon|evening)|who\s*are\s*you)\b/i.test(m)) {
+    return 'greeting';
+  }
+  if (/\b(gap|gaps|skill\s*gap|competency|baseline|proficiency|score|scores|weak|weakness|improve|strengthen)\b/i.test(m)) {
+    return 'skill_gap_query';
+  }
+  if (/\b(course|courses|recommend|recommendation|enrol|enroll|study|training|program|module|catalog)\b/i.test(m)) {
+    return 'course_query';
+  }
+  if (/\b(assessment|assessments|quiz|mcq|test|exam|attempt|pass|question|questions|certif)\b/i.test(m)) {
+    return 'assessment_query';
+  }
+  if (/\b(career|goal|promotion|posting|cadre|iss|sss|director|posting|future|deputy)\b/i.test(m)) {
+    return 'career_query';
+  }
+  if (/\b(weather|cricket|movie|song|film|joke|recipe|crypto|bitcoin|medical|doctor)\b/i.test(m)) {
+    return 'out_of_scope';
+  }
+  return 'concept_query';
+}
+
+/**
+ * Classify intent of user query with Claude if available, falling back to local rule-based classification.
  */
 async function classifyIntent(message, userId = null) {
+  const apiKey = process.env.LLM_API_KEY;
+  if (!apiKey || apiKey === 'your_anthropic_api_key_here') {
+    return localClassify(message);
+  }
+
   try {
     const raw = await callClaude({
       system: CLASSIFIER_SYSTEM_PROMPT,
@@ -37,10 +68,9 @@ async function classifyIntent(message, userId = null) {
       userId,
     });
     const cleaned = (raw || '').trim().toLowerCase().replace(/[^a-z_]/g, '');
-    return VALID_INTENTS.includes(cleaned) ? cleaned : 'concept_query';
+    return VALID_INTENTS.includes(cleaned) ? cleaned : localClassify(message);
   } catch (err) {
-    console.warn('[virtualAssistant] Intent classification failed, fallback to concept_query:', err.message);
-    return 'concept_query';
+    return localClassify(message);
   }
 }
 
@@ -163,31 +193,36 @@ async function respond(message, context, chatHistory = [], userId = null) {
 
   const messages = [...safeHistory, { role: 'user', content: message }];
 
-  // 4. Main Claude call
+  // 4. Main Claude call with intelligent local advisory fallback
   let reply;
-  try {
-    reply = await callClaude({
-      system: systemPrompt,
-      messages,
-      maxTokens: 500,
-      endpoint: '/api/chat',
-      userId,
-      intent,
-      metadata: { historyLength: safeHistory.length },
-    });
-  } catch (err) {
-    console.error('[virtualAssistant] Claude call failed:', err.message);
-    return {
-      reply: "I'm having a little trouble right now. Please try again in a moment, or check your dashboard for course recommendations.",
-      intent,
-    };
-  }
+  const apiKey = process.env.LLM_API_KEY;
+  const hasValidKey = apiKey && apiKey !== 'your_anthropic_api_key_here';
 
-  // 5. Guardrail: If reply > 150 words, summarize under 100 words
-  const words = reply.trim().split(/\s+/);
-  if (words.length > 150) {
+  if (hasValidKey) {
     try {
       reply = await callClaude({
+        system: systemPrompt,
+        messages,
+        maxTokens: 500,
+        endpoint: '/api/chat',
+        userId,
+        intent,
+        metadata: { historyLength: safeHistory.length },
+      });
+    } catch (err) {
+      console.warn('[virtualAssistant] Claude call failed, activating local advisory engine:', err.message);
+      reply = generateLocalAdvisory(message, context, intent);
+    }
+  } else {
+    // Zero-latency intelligent local advisory engine based on real DB context
+    reply = generateLocalAdvisory(message, context, intent);
+  }
+
+  // 5. Guardrail: If reply > 150 words and Claude is active, summarize; else keep concise
+  const words = reply.trim().split(/\s+/);
+  if (words.length > 150 && hasValidKey) {
+    try {
+      const trimmed = await callClaude({
         system: "Summarise this in under 100 words, keeping the most useful advice for the government official.",
         messages: [{ role: 'user', content: reply }],
         maxTokens: 250,
@@ -195,20 +230,13 @@ async function respond(message, context, chatHistory = [], userId = null) {
         userId,
         intent,
       });
+      if (trimmed) reply = trimmed;
     } catch (e) {
-      console.warn('[virtualAssistant] Trimming failed, using original response');
+      // Keep original response
     }
   }
 
-  // 6. Guardrail: Check mentioned courses against enrolled courses
-  const userCourses = [
-    ...(context.enrollments?.recommended || []),
-    ...(context.enrollments?.inProgress || []),
-    ...(context.enrollments?.completed || []),
-  ].map((e) => (e.course?.title || '').toLowerCase());
-
-  // If reply contains "Course" or "Foundations" but not matched, ensure catalog notice is added if appropriate
-  // 7. Guardrail: Strip markdown formatting for clean plain-text chat UI
+  // 6. Guardrail: Strip markdown formatting for clean plain-text chat UI
   let cleanReply = stripMarkdown(reply);
 
   return {
@@ -217,4 +245,85 @@ async function respond(message, context, chatHistory = [], userId = null) {
   };
 }
 
-module.exports = { respond, classifyIntent, stripMarkdown };
+/**
+ * Intelligent Local Advisory Engine
+ * Generates personalized, accredited responses directly grounded in the official's
+ * actual database records (domain scores, skill gaps, enrollments, and career goals).
+ */
+function generateLocalAdvisory(message, context, intent) {
+  const user = context.user || {};
+  const profile = context.profile || {};
+  const isGuest = !!context.isGuest;
+  const name = user.name || 'Official';
+  const designation = user.designation || 'Statistical Officer';
+  const department = user.department || 'Official Statistical System';
+  const skillGaps = profile.skillGaps || [];
+  const recommended = context.enrollments?.recommended || [];
+  const inProgress = context.enrollments?.inProgress || [];
+  const msgLower = (message || '').toLowerCase();
+
+  switch (intent) {
+    case 'greeting':
+      return `Namaste ${name}! I am Karmayogi Saathi, your dedicated AI learning advisor for India's Official Statistical System. I'm here to support your capacity building under Mission Karmayogi. You can ask me about your competency gaps, recommended courses, or preparing for course MCQ assessments. How can I assist you today?`;
+
+    case 'skill_gap_query': {
+      if (isGuest) {
+        return `Namaste! In the Official Statistical System, competencies are mapped across 4 core domains: Statistical Methods, Technical & Data Skills, Digital Governance, and Managerial & Leadership. To view your personalized skill gaps and baseline scores, please sign in with your official account (e.g. learner@ossi.gov.in).`;
+      }
+      if (skillGaps.length === 0) {
+        return `Namaste ${name}! Excellent news — according to your current assessment profile, you have no active competency gaps! Your scores meet or exceed the benchmark requirements for a ${designation} across all 4 domains. You can continue taking elective courses and course MCQs in our catalog.`;
+      }
+      const topGap = skillGaps[0];
+      const gapLines = skillGaps.map(
+        (g) => `• ${g.label || g.domain}: Current ${Number(g.currentLevel || 0).toFixed(1)} / 5.0 → Target ${Number(g.targetLevel || 0).toFixed(1)} (Gap: +${Number(g.gap || 0).toFixed(1)}, ${g.priority} priority)`
+      ).join('\n');
+      return `Namaste ${name}. Based on your role as ${designation} in ${department}, here is your current competency gap profile:\n\n${gapLines}\n\nYour highest-priority focus area is ${topGap.label || topGap.domain}. Enrolling in targeted courses and passing their course MCQs will directly close this gap!`;
+    }
+
+    case 'course_query': {
+      if (recommended.length > 0) {
+        const list = recommended.slice(0, 3).map((e, idx) => {
+          const c = e.course || {};
+          return `${idx + 1}. "${c.title || 'Accredited Module'}" (${c.provider || 'iGOT Karmayogi'}) — ${e.matchReason || 'Recommended for your profile'}`;
+        }).join('\n');
+        return `Based on your competency profile, here are your top recommended courses:\n\n${list}\n\nEach course includes a 5-question accredited MCQ assessment. Passing with 60% or higher automatically awards an official certificate ID and boosts your competency score (+0.25)!`;
+      }
+      if (inProgress.length > 0) {
+        const activeCourse = inProgress[0].course?.title || 'your enrolled module';
+        return `You currently have "${activeCourse}" in progress. I suggest focusing on completing this module and taking its 5-question Course MCQ quiz to earn your accreditation and boost your domain competency!`;
+      }
+      return `I recommend exploring foundational courses in our catalog like "Foundations of Official Statistics" (NSSTA TPAC) or "e-Office and Digital File Management" (iGOT Karmayogi). Browse our full Course Catalog to enrol and take their accredited diagnostic MCQs.`;
+    }
+
+    case 'assessment_query': {
+      return `Every accredited course in our platform features a 5-question diagnostic MCQ assessment aligned with MoSPI standards and Bloom's taxonomy.\n\nKey rules & benefits:\n• Passing Benchmark: 60% (at least 3 out of 5 correct)\n• Immediate Certification: Passing instantly marks your course as COMPLETED and generates an official Certificate ID\n• Competency Elevation: You earn an automatic +0.25 bump in that competency domain\n• Detailed Review: You receive full question-by-question explanations after submission\n\nTo test your knowledge, click "📝 Take Course MCQ" on any course card in the catalog or on your dashboard!`;
+    }
+
+    case 'career_query': {
+      const goal = user.careerGoal ? `"${user.careerGoal}"` : 'advancing within the Official Statistical System';
+      return `Regarding your career goal of ${goal} as a ${designation}:\n\nUnder Mission Karmayogi's FRAC framework, senior statistical postings require demonstrated proficiency (Level 3.0+) across both core Statistical Methods (sampling, estimation) and modern Technical & Digital Governance tools. By completing courses and passing their accredited MCQs, your verified competency scores increase, strengthening your civil service portfolio for promotions and leadership assignments.`;
+    }
+
+    case 'out_of_scope':
+      return `That is outside my mandate as an Official Statistical System advisor. I am Karmayogi Saathi, focused on supporting your civil service capacity building, competency assessments, and course recommendations under Mission Karmayogi. Please let me know how I can guide your learning journey!`;
+
+    case 'concept_query':
+    default: {
+      if (msgLower.includes('sample') || msgLower.includes('sampling') || msgLower.includes('nsso') || msgLower.includes('survey')) {
+        return `In India's Official Statistical System, large-scale surveys conducted by NSSO rely on multi-stage stratified sampling designs. In rural areas, Census Villages typically serve as First Stage Units (FSUs), while in urban areas, Urban Frame Survey (UFS) blocks are used. Design weights and post-stratification adjustments ensure estimators reflect national demographic totals.`;
+      }
+      if (msgLower.includes('inflation') || msgLower.includes('cpi') || msgLower.includes('gdp') || msgLower.includes('nas') || msgLower.includes('index')) {
+        return `Official macroeconomic statistics in India are compiled by MoSPI: National Accounts Statistics (NAS) estimate GDP via Production and Expenditure approaches, while Consumer Price Indices (CPI) track retail inflation using Laspeyres weighted formulas. Base years are periodically updated to capture evolving consumption patterns.`;
+      }
+      if (msgLower.includes('cyber') || msgLower.includes('security') || msgLower.includes('e-office') || msgLower.includes('dpdp') || msgLower.includes('governance')) {
+        return `Digital Governance in the OSS adheres to CERT-In guidelines, the Digital Personal Data Protection (DPDP) Act 2023, and the National Data Governance Framework (NDGF). NIC e-Office ensures paperless, auditable file movements secured by Digital Signature Certificates (DSC) and e-Signatures.`;
+      }
+      if (msgLower.includes('r') || msgLower.includes('python') || msgLower.includes('data science') || msgLower.includes('sql')) {
+        return `For official statistical computing, R (using packages like tidyverse and Thomas Lumley's 'survey') and Python (pandas, statsmodels) are standard. They facilitate reproducible survey weighting, automated imputation, and microdata anonymization in compliance with open government data standards.`;
+      }
+      return `In India's Official Statistical System, capacity building under Mission Karmayogi emphasizes roles-and-competency-based growth across Statistical Methods, Technical & Data Skills, Digital Governance, and Managerial Leadership. Feel free to ask about specific courses, competency gaps, or course MCQ assessments!`;
+    }
+  }
+}
+
+module.exports = { respond, classifyIntent, stripMarkdown, generateLocalAdvisory };

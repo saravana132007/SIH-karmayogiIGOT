@@ -1,137 +1,618 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/head', { pageTitle: 'Register — iGOT Karmayogi OSS' }) %>
+  <%- include('../partials/head', { pageTitle: 'Official Registration & Qualifications — iGOT Karmayogi OSS' }) %>
+  <style>
+    .reg-page-container {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 16px 60px 16px;
+      background: #f0f4f9;
+      position: relative;
+    }
+
+    .reg-card-wrap {
+      width: 100%;
+      max-width: 780px;
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 24px;
+      padding: 36px 40px;
+      box-sizing: border-box;
+      box-shadow: 0 1px 3px rgba(60,64,67,0.08), 0 4px 12px 2px rgba(60,64,67,0.06);
+      animation: cardSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Google Verified Badge Banner */
+    .google-verified-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafd;
+      border: 1px solid #c2e7ff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+    .google-badge-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .google-badge-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+    .google-badge-avatar-fallback {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #0b57d0;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .google-badge-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1f1f1f;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .google-badge-email {
+      font-size: 0.82rem;
+      color: #444746;
+      margin-top: 2px;
+    }
+    .google-status-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #c2e7ff;
+      color: #004a77;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    /* Form Section Headers */
+    .reg-section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 16px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e1e3e1;
+    }
+    .reg-section-header:first-of-type {
+      margin-top: 10px;
+    }
+    .reg-section-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e8f0fe;
+      color: #0b57d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .reg-section-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #1f1f1f;
+      margin: 0;
+    }
+
+    /* Field Group & Inputs */
+    .reg-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .reg-form-group {
+      margin-bottom: 16px;
+    }
+    .reg-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1f1f1f;
+      margin-bottom: 6px;
+    }
+    .reg-label .required {
+      color: #d93025;
+      margin-left: 2px;
+    }
+    .reg-input, .reg-select, .reg-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: #1f1f1f;
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      box-sizing: border-box;
+      outline: none;
+      transition: border 0.18s ease, box-shadow 0.18s ease;
+    }
+    .reg-input:focus, .reg-select:focus, .reg-textarea:focus {
+      border-color: #0b57d0;
+      box-shadow: 0 0 0 2px rgba(11, 87, 208, 0.15);
+    }
+    .reg-input[readonly] {
+      background: #f1f3f4;
+      color: #444746;
+      cursor: not-allowed;
+    }
+    .reg-hint {
+      display: block;
+      font-size: 0.74rem;
+      color: #5f6368;
+      margin-top: 4px;
+    }
+
+    /* Competency Sliders */
+    .comp-slider-box {
+      background: #f8fafd;
+      border: 1px solid #e1e3e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .comp-slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .comp-slider-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #1f1f1f;
+    }
+    .comp-slider-val {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0b57d0;
+      background: #ffffff;
+      border: 1px solid #c2e7ff;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Submit Button */
+    .reg-submit-btn {
+      width: 100%;
+      background: #0b57d0;
+      color: #ffffff;
+      border: none;
+      border-radius: 100px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 24px;
+      box-shadow: 0 2px 6px rgba(11, 87, 208, 0.25);
+      transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .reg-submit-btn:hover {
+      background: #0842a0;
+      box-shadow: 0 4px 10px rgba(11, 87, 208, 0.35);
+    }
+    .reg-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 640px) {
+      .reg-card-wrap {
+        padding: 24px 16px;
+        border-radius: 16px;
+      }
+      .reg-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .google-verified-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  </style>
 </head>
-<body class="bg-light">
+<body>
 
   <%- include('../partials/navbar') %>
 
-  <main class="auth-page-wrapper">
-    <div class="auth-card-420" style="max-width: 520px;">
-      <!-- Ashoka Emblem SVG at Top -->
-      <div class="auth-card-header">
-        <svg class="auth-emblem-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="50" cy="50" r="46" stroke="#1B2A4A" stroke-width="4"/>
-          <circle cx="50" cy="50" r="38" stroke="#F4A300" stroke-width="2" stroke-dasharray="3 2"/>
-          <circle cx="50" cy="50" r="14" fill="#1B2A4A"/>
-          <circle cx="50" cy="50" r="5" fill="#FF6B35"/>
-          <g stroke="#1B2A4A" stroke-width="2" stroke-linecap="round">
-            <line x1="50" y1="12" x2="50" y2="36"/>
-            <line x1="50" y1="64" x2="50" y2="88"/>
-            <line x1="12" y1="50" x2="36" y2="50"/>
-            <line x1="64" y1="50" x2="88" y2="50"/>
-          </g>
-        </svg>
-        <h1 class="auth-title">Create Official Account</h1>
-        <p class="auth-subtitle">Official Statistical System (OSS) Capacity Building Registration</p>
+  <main class="reg-page-container">
+    <div class="reg-card-wrap">
+      <!-- Top Title Header -->
+      <div style="text-align: center; margin-bottom: 24px;">
+        <h1 style="font-size: 1.6rem; font-weight: 600; color: #1f1f1f; margin: 0 0 6px 0;">
+          Civil Service Learner Registration &amp; Qualifications
+        </h1>
+        <p style="font-size: 0.9rem; color: #444746; margin: 0;">
+          iGOT Karmayogi Official Statistical System (OSS) Platform · Connected Database Enrollment
+        </p>
       </div>
 
       <!-- Flash messages -->
       <%- include('../partials/flash') %>
 
-      <!-- Form -->
-      <form action="/register" method="POST" class="auth-form">
-        <div class="form-group">
-          <label for="name" class="form-label">Full Name *</label>
-          <input 
-            type="text" 
-            id="name" 
-            name="name" 
-            class="form-control" 
-            placeholder="e.g. Anita Sharma" 
-            required 
-            autocomplete="name"
-          />
+      <!-- Verified Google Profile Banner -->
+      <% if (typeof googleUser !== 'undefined' && googleUser) { %>
+        <div class="google-verified-banner">
+          <div class="google-badge-left">
+            <% if (googleUser.avatarUrl) { %>
+              <img src="<%= googleUser.avatarUrl %>" alt="<%= googleUser.name %>" class="google-badge-avatar" referrerpolicy="no-referrer" />
+            <% } else { %>
+              <div class="google-badge-avatar-fallback">
+                <%= (googleUser.name || 'GL').slice(0, 2).toUpperCase() %>
+              </div>
+            <% } %>
+            <div>
+              <div class="google-badge-title">
+                <span><%= googleUser.name %></span>
+                <span class="google-status-pill">✓ Verified Google Learner ID</span>
+              </div>
+              <div class="google-badge-email">
+                <%= googleUser.email %>
+              </div>
+            </div>
+          </div>
+          <div>
+            <a href="/login?mode=register" style="font-size: 0.8rem; color: #0b57d0; text-decoration: none; font-weight: 500;">
+              Use another account
+            </a>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- The Official Registration & Qualifications Form -->
+      <form action="/register" method="POST" id="qualifications-form">
+        <!-- Hidden Google Email Sync -->
+        <input 
+          type="hidden" 
+          name="email" 
+          value="<%= (typeof googleUser !== 'undefined' && googleUser && googleUser.email) ? googleUser.email : '' %>" 
+        />
+
+        <!-- SECTION 1: CIVIL SERVICE IDENTITY & POSITION -->
+        <div class="reg-section-header">
+          <div class="reg-section-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <h2 class="reg-section-title">1. Civil Service Profile &amp; Identity</h2>
         </div>
 
-        <div class="form-group">
-          <label for="email" class="form-label">Official Email Address *</label>
-          <input 
-            type="email" 
-            id="email" 
-            name="email" 
-            class="form-control" 
-            placeholder="e.g. anita.sharma@ossi.gov.in" 
-            required 
-            autocomplete="email"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="password" class="form-label">Create Password *</label>
-          <input 
-            type="password" 
-            id="password" 
-            name="password" 
-            class="form-control" 
-            placeholder="At least 6 characters" 
-            required 
-            minlength="6"
-            autocomplete="new-password"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="designation" class="form-label">Designation *</label>
-          <input 
-            type="text" 
-            id="designation" 
-            name="designation" 
-            class="form-control" 
-            placeholder="e.g. Deputy Director, NSSO" 
-            required 
-          />
-          <small class="form-hint">Used by the skill-gap engine to calibrate your target competency expectations.</small>
-        </div>
-
-        <div class="form-group">
-          <label for="department" class="form-label">Department / Directorate *</label>
-          <input 
-            type="text" 
-            id="department" 
-            name="department" 
-            class="form-control" 
-            placeholder="e.g. National Sample Survey Office (NSSO)" 
-            required 
-          />
-        </div>
-
-        <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
-          <div class="form-group">
-            <label for="cadre" class="form-label">Cadre / Service</label>
-            <select id="cadre" name="cadre" class="form-control">
-              <option value="ISS">ISS (Indian Statistical Service)</option>
-              <option value="SSS" selected>SSS (Subordinate Statistical Service)</option>
-              <option value="State Cadre">State DES Cadre</option>
-              <option value="Contractual">Contractual / Project Specialist</option>
-              <option value="Other">Other Civil Service</option>
-            </select>
+        <div class="reg-grid-2">
+          <div class="reg-form-group">
+            <label for="name" class="reg-label">Full Name <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              class="reg-input" 
+              value="<%= (typeof googleUser !== 'undefined' && googleUser && googleUser.name) ? googleUser.name : '' %>" 
+              required 
+              autocomplete="name" 
+            />
           </div>
 
-          <div class="form-group">
-            <label for="yearsExperience" class="form-label">Years of Experience</label>
+          <div class="reg-form-group">
+            <label for="displayEmail" class="reg-label">Verified Google ID / Email</label>
             <input 
-              type="number" 
-              id="yearsExperience" 
-              name="yearsExperience" 
-              class="form-control" 
-              min="0" 
-              max="50" 
-              value="3" 
+              type="email" 
+              id="displayEmail" 
+              class="reg-input" 
+              value="<%= (typeof googleUser !== 'undefined' && googleUser && googleUser.email) ? googleUser.email : '' %>" 
+              readonly 
+            />
+            <small class="reg-hint">🔒 Authenticated as official Civil Service Learner ID.</small>
+          </div>
+        </div>
+
+        <div class="reg-grid-2">
+          <div class="reg-form-group">
+            <label for="designation" class="reg-label">Designation <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="designation" 
+              name="designation" 
+              class="reg-input" 
+              placeholder="e.g. Statistical Officer / Deputy Director" 
+              value="<%= (typeof googleUser !== 'undefined' && googleUser && googleUser.designation) ? googleUser.designation : 'Statistical Officer (Learner)' %>" 
+              required 
+            />
+            <small class="reg-hint">Calibrates your target competency baseline in the database.</small>
+          </div>
+
+          <div class="reg-form-group">
+            <label for="department" class="reg-label">Department / Directorate <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="department" 
+              name="department" 
+              class="reg-input" 
+              placeholder="e.g. National Sample Survey Office (NSSO)" 
+              value="<%= (typeof googleUser !== 'undefined' && googleUser && googleUser.department) ? googleUser.department : 'Official Statistical System' %>" 
+              required 
             />
           </div>
         </div>
 
-        <button type="submit" class="btn btn-saffron btn-block btn-lg" style="width:100%; margin-top:10px;">
-          Complete Registration <span class="btn-arrow">→</span>
-        </button>
-      </form>
+        <div class="reg-grid-2">
+          <div class="reg-form-group">
+            <label for="cadre" class="reg-label">Cadre / Service</label>
+            <select id="cadre" name="cadre" class="reg-select">
+              <option value="SSS" selected>SSS (Subordinate Statistical Service)</option>
+              <option value="ISS">ISS (Indian Statistical Service)</option>
+              <option value="State Cadre">State DES Cadre</option>
+              <option value="Contractual">Contractual / Specialist</option>
+              <option value="Other">Other Civil Service</option>
+            </select>
+          </div>
 
-      <div class="auth-footer-links">
-        <span>Already have an account?</span>
-        <a href="/login" class="auth-link-bold">Sign In here</a>
-      </div>
+          <div class="reg-form-group">
+            <label for="yearsExperience" class="reg-label">Years of Experience</label>
+            <input 
+              type="number" 
+              id="yearsExperience" 
+              name="yearsExperience" 
+              class="reg-input" 
+              min="0" 
+              max="50" 
+              value="<%= (typeof googleUser !== 'undefined' && googleUser && googleUser.yearsExperience) ? googleUser.yearsExperience : 3 %>" 
+            />
+          </div>
+        </div>
+
+        <!-- SECTION 2: ACADEMIC QUALIFICATIONS -->
+        <div class="reg-section-header">
+          <div class="reg-section-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+            </svg>
+          </div>
+          <h2 class="reg-section-title">2. Academic &amp; Educational Qualifications</h2>
+        </div>
+
+        <% 
+          const eduData = (typeof googleUser !== 'undefined' && googleUser && googleUser.education) ? googleUser.education : {}; 
+        %>
+
+        <div class="reg-grid-2">
+          <div class="reg-form-group">
+            <label for="degree" class="reg-label">Highest Degree / Diploma <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="degree" 
+              name="degree" 
+              class="reg-input" 
+              placeholder="e.g. Master of Statistics (M.Stat) / M.Sc" 
+              value="<%= eduData.degree || 'Master of Statistics (M.Stat)' %>" 
+              required 
+            />
+            <small class="reg-hint">Stored permanently in your official education record.</small>
+          </div>
+
+          <div class="reg-form-group">
+            <label for="field" class="reg-label">Field of Specialization / Major <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="field" 
+              name="field" 
+              class="reg-input" 
+              placeholder="e.g. Sample Survey Statistics &amp; Econometrics" 
+              value="<%= eduData.field || 'Statistics & Sample Surveys' %>" 
+              required 
+            />
+          </div>
+        </div>
+
+        <div class="reg-grid-2">
+          <div class="reg-form-group">
+            <label for="institution" class="reg-label">University / Academic Institution <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="institution" 
+              name="institution" 
+              class="reg-input" 
+              placeholder="e.g. Indian Statistical Institute (ISI) / Delhi University" 
+              value="<%= eduData.institution || 'Indian Statistical Institute (ISI)' %>" 
+              required 
+            />
+          </div>
+
+          <div class="reg-form-group">
+            <label for="year" class="reg-label">Year of Passing / Completion <span class="required">*</span></label>
+            <input 
+              type="number" 
+              id="year" 
+              name="year" 
+              class="reg-input" 
+              min="1970" 
+              max="2030" 
+              value="<%= eduData.year || 2021 %>" 
+              required 
+            />
+          </div>
+        </div>
+
+        <!-- SECTION 3: PROFESSIONAL TRAINING & ASPIRATIONS -->
+        <div class="reg-section-header">
+          <div class="reg-section-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="reg-section-title">3. Capacity Building Aspirations &amp; Prior Training</h2>
+        </div>
+
+        <div class="reg-grid-2">
+          <div class="reg-form-group">
+            <label for="trainingTitle" class="reg-label">Recent In-Service Training (Optional)</label>
+            <input 
+              type="text" 
+              id="trainingTitle" 
+              name="trainingTitle" 
+              class="reg-input" 
+              placeholder="e.g. Modern Data Collection &amp; CAPI Tools" 
+            />
+          </div>
+
+          <div class="reg-form-group">
+            <label for="trainingProvider" class="reg-label">Training Academy / Provider</label>
+            <input 
+              type="text" 
+              id="trainingProvider" 
+              name="trainingProvider" 
+              class="reg-input" 
+              placeholder="e.g. NSSTA Greater Noida / MoSPI" 
+            />
+          </div>
+        </div>
+
+        <div class="reg-form-group">
+          <label for="careerGoal" class="reg-label">Career Goal &amp; Learning Aspiration</label>
+          <textarea 
+            id="careerGoal" 
+            name="careerGoal" 
+            class="reg-textarea" 
+            rows="2" 
+            placeholder="e.g. Specialize in big data analytics, automated data validation, and modern sample survey methodology for national accounts."
+          ><%= (typeof googleUser !== 'undefined' && googleUser && googleUser.careerGoal) ? googleUser.careerGoal : 'Master modern statistical data engineering and sample survey estimation.' %></textarea>
+        </div>
+
+        <!-- SECTION 4: COMPETENCY BASELINE SELF-ASSESSMENT -->
+        <div class="reg-section-header">
+          <div class="reg-section-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h2 class="reg-section-title">4. Initial Competency Self-Assessment (0 to 5.0)</h2>
+        </div>
+
+        <div class="reg-grid-2">
+          <div class="comp-slider-box">
+            <div class="comp-slider-top">
+              <span class="comp-slider-label">Statistical Methods</span>
+              <span class="comp-slider-val" id="badge-stat">2.5 / 5.0</span>
+            </div>
+            <input 
+              type="range" 
+              name="skill_statistical" 
+              class="form-range" 
+              min="0" 
+              max="5" 
+              step="0.5" 
+              value="2.5" 
+              oninput="document.getElementById('badge-stat').textContent = Number(this.value).toFixed(1) + ' / 5.0'" 
+              style="width:100%; cursor:pointer;" 
+            />
+            <small class="reg-hint">Sampling, estimation, variance calculation.</small>
+          </div>
+
+          <div class="comp-slider-box">
+            <div class="comp-slider-top">
+              <span class="comp-slider-label">Technical &amp; Data Tools</span>
+              <span class="comp-slider-val" id="badge-tech">2.0 / 5.0</span>
+            </div>
+            <input 
+              type="range" 
+              name="skill_technical" 
+              class="form-range" 
+              min="0" 
+              max="5" 
+              step="0.5" 
+              value="2.0" 
+              oninput="document.getElementById('badge-tech').textContent = Number(this.value).toFixed(1) + ' / 5.0'" 
+              style="width:100%; cursor:pointer;" 
+            />
+            <small class="reg-hint">R, Python, automated cleaning, database SQL.</small>
+          </div>
+
+          <div class="comp-slider-box">
+            <div class="comp-slider-top">
+              <span class="comp-slider-label">Digital Governance</span>
+              <span class="comp-slider-val" id="badge-gov">2.0 / 5.0</span>
+            </div>
+            <input 
+              type="range" 
+              name="skill_digitalGovernance" 
+              class="form-range" 
+              min="0" 
+              max="5" 
+              step="0.5" 
+              value="2.0" 
+              oninput="document.getElementById('badge-gov').textContent = Number(this.value).toFixed(1) + ' / 5.0'" 
+              style="width:100%; cursor:pointer;" 
+            />
+            <small class="reg-hint">e-Office, Cyber Security, open government data.</small>
+          </div>
+
+          <div class="comp-slider-box">
+            <div class="comp-slider-top">
+              <span class="comp-slider-label">Managerial &amp; Leadership</span>
+              <span class="comp-slider-val" id="badge-mgmt">1.5 / 5.0</span>
+            </div>
+            <input 
+              type="range" 
+              name="skill_managerial" 
+              class="form-range" 
+              min="0" 
+              max="5" 
+              step="0.5" 
+              value="1.5" 
+              oninput="document.getElementById('badge-mgmt').textContent = Number(this.value).toFixed(1) + ' / 5.0'" 
+              style="width:100%; cursor:pointer;" 
+            />
+            <small class="reg-hint">Field survey supervision, ethics, coordination.</small>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="reg-submit-btn" id="btn-submit-qualifications">
+          <span>Save Qualifications &amp; Activate Learner Account</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <p style="text-align: center; font-size: 0.78rem; color: #5f6368; margin-top: 16px;">
+          🔒 All credentials and qualifications are permanently persisted in the connected official MongoDB database.
+        </p>
+      </form>
     </div>
   </main>
 

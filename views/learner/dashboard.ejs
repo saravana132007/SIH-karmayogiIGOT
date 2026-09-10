@@ -199,12 +199,15 @@
                 <div class="course-match-reason">
                   <em><%= enrollment.matchReason || 'Matches your competency roadmap' %></em>
                 </div>
-                <div class="course-card-action">
-                  <form action="/learner/enroll/<%= c._id %>" method="POST">
+                <div class="course-card-action" style="display:flex; flex-direction:column; gap:8px;">
+                  <form action="/learner/enroll/<%= c._id %>" method="POST" style="margin:0;">
                     <button type="submit" class="btn btn-saffron btn-sm btn-block">
                       Enrol Now <span class="btn-arrow">→</span>
                     </button>
                   </form>
+                  <a href="/courses/<%= c._id %>/quiz" class="btn btn-outline-white btn-sm btn-block" style="text-align:center; color:var(--navy); border-color:#CBD5E1;">
+                    📝 Take Course MCQ
+                  </a>
                 </div>
               </div>
             <% }) %>
@@ -254,8 +257,11 @@
                   </div>
                 </div>
 
-                <div class="course-card-action" style="display:flex; gap:8px;">
-                  <form action="/learner/complete/<%= enrollment._id %>" method="POST" style="flex:1;">
+                <div class="course-card-action" style="display:flex; flex-direction:column; gap:8px;">
+                  <a href="/courses/<%= c._id %>/quiz" class="btn btn-saffron btn-sm btn-block" style="text-align:center;">
+                    📝 Take Course MCQ (Earn Certificate)
+                  </a>
+                  <form action="/learner/complete/<%= enrollment._id %>" method="POST" style="margin:0;">
                     <button type="submit" class="btn btn-success btn-sm btn-block">
                       ✓ Mark Complete (+0.25)
                     </button>

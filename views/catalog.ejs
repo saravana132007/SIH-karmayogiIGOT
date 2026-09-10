@@ -103,9 +103,9 @@
               </div>
             <% } %>
 
-            <div class="course-card-action">
+            <div class="course-card-action" style="display:flex; flex-direction:column; gap:8px;">
               <% if (typeof currentUser !== 'undefined' && currentUser) { %>
-                <form action="/learner/enroll/<%= c._id %>" method="POST">
+                <form action="/learner/enroll/<%= c._id %>" method="POST" style="margin:0;">
                   <button type="submit" class="btn btn-saffron btn-sm btn-block">
                     Enrol in Course <span class="btn-arrow">→</span>
                   </button>
@@ -115,6 +115,9 @@
                   Sign In to Enrol <span class="btn-arrow">→</span>
                 </a>
               <% } %>
+              <a href="/courses/<%= c._id %>/quiz" class="btn btn-outline-saffron btn-sm btn-block" style="text-align:center;">
+                📝 Take Course MCQ
+              </a>
             </div>
           </div>
         <% }) %>

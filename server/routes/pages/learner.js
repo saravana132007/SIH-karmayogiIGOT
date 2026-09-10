@@ -163,6 +163,10 @@ router.post('/profile', requireLogin, async (req, res) => {
       cadre,
       yearsExperience,
       careerGoal,
+      degree,
+      field,
+      institution,
+      year,
       skill_statistical,
       skill_technical,
       skill_digitalGovernance,
@@ -176,16 +180,27 @@ router.post('/profile', requireLogin, async (req, res) => {
       managerial: Math.max(0, Math.min(5, Number(skill_managerial) || 0)),
     };
 
+    const updateDoc = {
+      designation: designation?.trim(),
+      department: department?.trim(),
+      cadre: cadre || 'Other',
+      yearsExperience: Number(yearsExperience) || 0,
+      careerGoal: careerGoal?.trim() || '',
+      currentSkills,
+    };
+
+    if (degree && degree.trim()) {
+      updateDoc.education = [{
+        degree: degree.trim(),
+        field: (field || '').trim(),
+        institution: (institution || '').trim(),
+        year: Number(year) || new Date().getFullYear(),
+      }];
+    }
+
     const user = await User.findByIdAndUpdate(
       req.session.user.id,
-      {
-        designation: designation?.trim(),
-        department: department?.trim(),
-        cadre: cadre || 'Other',
-        yearsExperience: Number(yearsExperience) || 0,
-        careerGoal: careerGoal?.trim() || '',
-        currentSkills,
-      },
+      updateDoc,
       { new: true }
     );
 

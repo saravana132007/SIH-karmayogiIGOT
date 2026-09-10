@@ -45,6 +45,12 @@ router.get('/assessments/:id/attempt', requireLogin, async (req, res) => {
   }
 });
 
+const Course = require('../../models/Course');
+const Enrollment = require('../../models/Enrollment');
+const User = require('../../models/User');
+const CompetencyProfile = require('../../models/CompetencyProfile');
+const { analyzeSkillGaps } = require('../../utils/skillGapEngine');
+
 // POST /assessments/:id/attempt - submit answers and score
 router.post('/assessments/:id/attempt', requireLogin, async (req, res) => {
   try {
@@ -90,6 +96,73 @@ router.post('/assessments/:id/attempt', requireLogin, async (req, res) => {
       takenAt: new Date(),
     });
 
+    let courseCompleted = false;
+    let certificateId = '';
+    let linkedCourse = null;
+
+    // If assessment is tied to an accredited course and the user passes (≥60%)
+    if (passed && assessment.linkedCourse) {
+      linkedCourse = await Course.findById(assessment.linkedCourse);
+      if (linkedCourse) {
+        courseCompleted = true;
+        const hex = linkedCourse._id.toString().slice(-6).toUpperCase();
+        certificateId = `IGOT-MCQ-${hex}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        let enrollment = await Enrollment.findOne({
+          user: req.session.user.id,
+          course: linkedCourse._id,
+        });
+
+        if (enrollment) {
+          enrollment.status = 'completed';
+          enrollment.progressPercent = 100;
+          enrollment.completedAt = new Date();
+          if (!enrollment.certificateId) {
+            enrollment.certificateId = certificateId;
+          } else {
+            certificateId = enrollment.certificateId;
+          }
+          await enrollment.save();
+        } else {
+          enrollment = await Enrollment.create({
+            user: req.session.user.id,
+            course: linkedCourse._id,
+            status: 'completed',
+            progressPercent: 100,
+            enrolledAt: new Date(),
+            completedAt: new Date(),
+            certificateId,
+          });
+        }
+
+        // ADAPTIVE LEARNING: Bump competency profile domain score by +0.25
+        try {
+          const user = await User.findById(req.session.user.id);
+          if (user) {
+            const domain = assessment.domain || linkedCourse.domain;
+            const currentSkills = user.currentSkills ? user.currentSkills.toObject() : {};
+            const curVal = currentSkills[domain] || 0;
+            currentSkills[domain] = Math.min(5, Number((curVal + 0.25).toFixed(2)));
+            user.currentSkills = currentSkills;
+            await user.save();
+
+            const { domainScores, targetProfile, skillGaps } = analyzeSkillGaps({
+              designation: user.designation,
+              currentSkills,
+            });
+
+            await CompetencyProfile.findOneAndUpdate(
+              { user: user._id },
+              { domainScores, targetProfile, skillGaps, lastAssessedAt: new Date() },
+              { upsert: true }
+            );
+          }
+        } catch (bumpErr) {
+          console.warn('[Adaptive Learning Bump Warning]:', bumpErr.message);
+        }
+      }
+    }
+
     res.render('assessments/result', {
       pageTitle: `Assessment Result: ${assessment.title}`,
       assessment,
@@ -99,6 +172,10 @@ router.post('/assessments/:id/attempt', requireLogin, async (req, res) => {
       passed,
       review,
       attempt,
+      courseCompleted,
+      certificateId,
+      linkedCourse,
+      domainLabel: labelFor(assessment.domain),
     });
   } catch (err) {
     req.flash('error', `Assessment submission error: ${err.message}`);

@@ -1,17 +1,13 @@
 const { spawn } = require('child_process');
-const path = require('path');
-const fs = require('fs');
 
-console.log('📡 Launching Cloudflare Direct Tunnel for port 4000...');
+console.log('📡 Launching Secure Public HTTPS Tunnel for port 4000...');
 
-const exePath = path.join(__dirname, 'cloudflared.exe');
-
-if (!fs.existsSync(exePath)) {
-  console.error('cloudflared.exe not found at:', exePath);
-  process.exit(1);
-}
-
-const child = spawn(exePath, ['tunnel', '--url', 'http://127.0.0.1:4000'], {
+const child = spawn('ssh', [
+  '-o', 'StrictHostKeyChecking=no',
+  '-o', 'ServerAliveInterval=30',
+  '-R', '80:127.0.0.1:4000',
+  'serveo.net'
+], {
   stdio: ['ignore', 'pipe', 'pipe']
 });
 
@@ -19,7 +15,7 @@ let urlFound = false;
 
 function parseOutput(data) {
   const text = data.toString();
-  const match = text.match(/https:\/\/[a-zA-Z0-9-]+\.trycloudflare\.com/);
+  const match = text.match(/https:\/\/[a-zA-Z0-9.-]+\.serveousercontent\.com/);
   if (match && !urlFound) {
     urlFound = true;
     console.log('\n===============================================================');

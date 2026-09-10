@@ -60,9 +60,13 @@
     <div class="navbar-actions">
       <% if (typeof currentUser !== 'undefined' && currentUser) { %>
         <div class="user-profile-badge">
-          <div class="user-avatar-circle">
-            <%= (currentUser.name || 'U').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase() %>
-          </div>
+          <% if (currentUser.avatarUrl) { %>
+            <img src="<%= currentUser.avatarUrl %>" alt="<%= currentUser.name %>" class="user-avatar-circle" style="object-fit:cover; border:2px solid #FF6B35;" referrerpolicy="no-referrer" />
+          <% } else { %>
+            <div class="user-avatar-circle">
+              <%= (currentUser.name || 'U').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase() %>
+            </div>
+          <% } %>
           <div class="user-meta-info">
             <span class="user-meta-name"><%= currentUser.name %></span>
             <span class="user-meta-role badge-<%= currentUser.role %>">

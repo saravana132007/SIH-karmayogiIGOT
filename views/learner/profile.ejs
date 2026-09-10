@@ -90,7 +90,58 @@
             </div>
           </div>
 
-          <div class="form-group">
+          <!-- EDUCATIONAL QUALIFICATIONS SECTION -->
+          <h2 class="section-card-title" style="margin-top: 24px; margin-bottom: 16px;">Academic &amp; Educational Qualifications</h2>
+          <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="degree" class="form-label">Highest Degree / Diploma</label>
+              <input 
+                type="text" 
+                id="degree" 
+                name="degree" 
+                class="form-control" 
+                value="<%= (user.education && user.education.length > 0) ? (user.education[0].degree || '') : '' %>" 
+                placeholder="e.g. Master of Statistics (M.Stat)" 
+              />
+            </div>
+            <div class="form-group">
+              <label for="field" class="form-label">Field of Specialization / Major</label>
+              <input 
+                type="text" 
+                id="field" 
+                name="field" 
+                class="form-control" 
+                value="<%= (user.education && user.education.length > 0) ? (user.education[0].field || '') : '' %>" 
+                placeholder="e.g. Statistics &amp; Sample Surveys" 
+              />
+            </div>
+          </div>
+          <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="institution" class="form-label">University / Institution</label>
+              <input 
+                type="text" 
+                id="institution" 
+                name="institution" 
+                class="form-control" 
+                value="<%= (user.education && user.education.length > 0) ? (user.education[0].institution || '') : '' %>" 
+                placeholder="e.g. Indian Statistical Institute" 
+              />
+            </div>
+            <div class="form-group">
+              <label for="year" class="form-label">Year of Passing / Completion</label>
+              <input 
+                type="number" 
+                id="year" 
+                name="year" 
+                class="form-control" 
+                value="<%= (user.education && user.education.length > 0) ? (user.education[0].year || '') : '' %>" 
+                placeholder="e.g. 2021" 
+              />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 14px;">
             <label for="careerGoal" class="form-label">Career Aspiration &amp; Learning Goal</label>
             <textarea 
               id="careerGoal" 

@@ -40,6 +40,36 @@
         </p>
       </div>
 
+      <!-- COURSE COMPLETION & CERTIFICATION CARD -->
+      <% if (typeof courseCompleted !== 'undefined' && courseCompleted && passed) { %>
+        <div class="card-box" style="background:linear-gradient(135deg, #1B2A4A 0%, #2A3F6D 100%); color:#ffffff; padding:24px 30px; margin-bottom:28px; border-left:6px solid #F4A300; border-radius:var(--radius-lg); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span style="font-size:1.4rem;">🎓</span>
+              <span style="font-size:0.82rem; font-weight:800; color:#F4A300; letter-spacing:0.08em; text-transform:uppercase;">
+                OFFICIAL COURSE ACCREDITATION AWARDED
+              </span>
+            </div>
+            <h3 style="color:#ffffff; font-size:1.35rem; font-weight:800; margin:0 0 6px 0;">
+              <%= linkedCourse ? linkedCourse.title : assessment.title %>
+            </h3>
+            <p style="color:#A8B8D8; font-size:0.95rem; margin:0;">
+              Enrollment status updated to <strong style="color:#48BB78;">COMPLETED</strong>. Your competency score in <strong><%= typeof domainLabel !== 'undefined' ? domainLabel : assessment.domain %></strong> has been elevated by <strong style="color:#F4A300;">+0.25</strong>!
+            </p>
+            <% if (certificateId) { %>
+              <div style="margin-top:10px; display:inline-block; background:rgba(255,255,255,0.12); padding:4px 12px; border-radius:6px; font-family:monospace; font-size:0.9rem; letter-spacing:0.05em; border:1px solid rgba(255,255,255,0.2);">
+                📜 Certificate ID: <strong><%= certificateId %></strong>
+              </div>
+            <% } %>
+          </div>
+          <div>
+            <a href="/learner/dashboard" class="btn btn-saffron" style="font-weight:700;">
+              View in My Dashboard <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      <% } %>
+
       <!-- PER-QUESTION REVIEW TABLE -->
       <div class="card-box">
         <div class="section-card-header">

@@ -242,7 +242,25 @@ async function seed() {
       },
     ],
   });
-  console.log('  ✓ Sample diagnostic assessment created');
+  console.log('  ✓ Sample general diagnostic assessment created');
+
+  // Seed accredited course-level MCQ assessments for all 10 courses
+  const courseAssessments = require('./courseAssessmentsData');
+  console.log(`[seed] creating course-level MCQ assessments (${courseAssessments.length} courses)...`);
+  for (const item of courseAssessments) {
+    const course = insertedCourses.find((c) => c.title === item.courseTitle);
+    if (!course) continue;
+    await Assessment.create({
+      title: item.title,
+      domain: item.domain,
+      sourceType: 'manual',
+      sourceName: item.sourceName,
+      linkedCourse: course._id,
+      createdBy: admin ? admin._id : null,
+      questions: item.questions,
+    });
+  }
+  console.log(`  ✓ Created all ${courseAssessments.length} accredited course MCQ assessments`);
 
   console.log('\n===============================================================');
   console.log('🎉 Database Seeding Complete!');

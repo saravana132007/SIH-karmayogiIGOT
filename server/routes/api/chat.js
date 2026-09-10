@@ -25,32 +25,40 @@ const chatRateLimiter = rateLimit({
 });
 
 // POST /api/chat - conversational AI assistant with multi-turn session memory
-router.post('/', requireLogin, chatRateLimiter, async (req, res) => {
+router.post('/', chatRateLimiter, async (req, res) => {
   try {
     const { message } = req.body;
     if (!message || typeof message !== 'string' || message.trim().length === 0) {
       return res.status(400).json({ error: 'Message is required.' });
     }
 
-    const userId = req.session.user.id;
+    const sessionUser = req.session?.user;
+    const userId = sessionUser?.id || null;
 
-    // 1. Fetch complete context in parallel
-    const [userDoc, profileDoc, enrollments, attempts] = await Promise.all([
-      User.findById(userId),
-      CompetencyProfile.findOne({ user: userId }),
-      Enrollment.find({ user: userId }).populate('course'),
-      AssessmentAttempt.find({ user: userId })
-        .populate('assessment', 'title')
-        .sort({ takenAt: -1 })
-        .limit(3),
-    ]);
+    let userDoc = null;
+    let profileDoc = null;
+    let enrollments = [];
+    let attempts = [];
+
+    if (userId) {
+      [userDoc, profileDoc, enrollments, attempts] = await Promise.all([
+        User.findById(userId),
+        CompetencyProfile.findOne({ user: userId }),
+        Enrollment.find({ user: userId }).populate('course'),
+        AssessmentAttempt.find({ user: userId })
+          .populate('assessment', 'title')
+          .sort({ takenAt: -1 })
+          .limit(3),
+      ]);
+    }
 
     const context = {
+      isGuest: !userId,
       user: {
-        name: userDoc?.name || req.session.user.name,
-        designation: userDoc?.designation || req.session.user.designation,
-        department: userDoc?.department || req.session.user.department,
-        cadre: userDoc?.cadre || req.session.user.cadre,
+        name: userDoc?.name || sessionUser?.name || 'Official',
+        designation: userDoc?.designation || sessionUser?.designation || 'Statistical Officer',
+        department: userDoc?.department || sessionUser?.department || 'Official Statistical System',
+        cadre: userDoc?.cadre || sessionUser?.cadre || 'Other',
         yearsExperience: userDoc?.yearsExperience || 0,
         careerGoal: userDoc?.careerGoal || '',
       },
@@ -72,25 +80,30 @@ router.post('/', requireLogin, chatRateLimiter, async (req, res) => {
     };
 
     // 2. Initialize or fetch session chat history (last 10 turns)
-    if (!Array.isArray(req.session.chatHistory)) {
-      req.session.chatHistory = [];
+    if (req.session) {
+      if (!Array.isArray(req.session.chatHistory)) {
+        req.session.chatHistory = [];
+      }
     }
+    const history = req.session?.chatHistory || [];
 
     // 3. Call Karmayogi Saathi assistant
     const { reply, intent } = await respond(
       message.trim(),
       context,
-      req.session.chatHistory,
+      history,
       userId
     );
 
     // 4. Update session chat history
-    req.session.chatHistory.push({ role: 'user', content: message.trim() });
-    req.session.chatHistory.push({ role: 'assistant', content: reply });
+    if (req.session) {
+      req.session.chatHistory.push({ role: 'user', content: message.trim() });
+      req.session.chatHistory.push({ role: 'assistant', content: reply });
 
-    // Keep only last 10 messages (5 turns) in session
-    if (req.session.chatHistory.length > 10) {
-      req.session.chatHistory = req.session.chatHistory.slice(-10);
+      // Keep only last 10 messages (5 turns) in session
+      if (req.session.chatHistory.length > 10) {
+        req.session.chatHistory = req.session.chatHistory.slice(-10);
+      }
     }
 
     res.json({
@@ -108,8 +121,10 @@ router.post('/', requireLogin, chatRateLimiter, async (req, res) => {
 });
 
 // POST /api/chat/clear - reset session conversation memory
-router.post('/clear', requireLogin, (req, res) => {
-  req.session.chatHistory = [];
+router.post('/clear', (req, res) => {
+  if (req.session) {
+    req.session.chatHistory = [];
+  }
   res.json({ success: true, message: 'Conversation memory cleared.' });
 });
 
