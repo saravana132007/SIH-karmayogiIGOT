@@ -4,9 +4,10 @@
   <%- include('../partials/head', { pageTitle: typeof pageTitle !== 'undefined' ? pageTitle : 'Sign in — Google Accounts' }) %>
   <style>
     /* ==========================================================================
-       AUTHENTIC GOOGLE ACCOUNTS SIGN-IN — MATERIAL DESIGN 3 ANIMATION SUITE
-       Minimal palette: White card, subtle slate canvas, Google Blue (#0b57d0),
-       spring micro-physics, directional view transitions, and cascading list items.
+       AUTHENTIC GOOGLE ACCOUNTS V3 (GlifWebSignIn) — 2024 MODERN REDESIGN
+       Horizontal split layout (Desktop) / Fluid stacked card (Mobile).
+       Material Design 3 aesthetic: 28px corners, subtle slate canvas,
+       Google Blue (#0b57d0), spring micro-physics, and directional view transitions.
        ========================================================================== */
 
     :root {
@@ -41,8 +42,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 40px 16px;
+      padding: 40px 20px;
       position: relative;
+      box-sizing: border-box;
     }
 
     /* Ambient Subtle Floating Background Elements (Monochrome / Soft Slate) */
@@ -61,19 +63,19 @@
       will-change: transform;
     }
     .blob-top-left {
-      width: 520px;
-      height: 520px;
+      width: 580px;
+      height: 580px;
       background: #e3ecfa;
-      top: -120px;
-      left: 6%;
+      top: -140px;
+      left: 5%;
       animation: ambientSlowDrift1 22s infinite alternate ease-in-out;
     }
     .blob-bottom-right {
-      width: 460px;
-      height: 460px;
+      width: 500px;
+      height: 500px;
       background: #eaeff8;
-      bottom: -100px;
-      right: 8%;
+      bottom: -120px;
+      right: 6%;
       animation: ambientSlowDrift2 26s infinite alternate ease-in-out;
     }
     @keyframes ambientSlowDrift1 {
@@ -87,16 +89,18 @@
       100% { transform: translate3d(20px, -40px, 0) scale(0.96); }
     }
 
-    /* Google Card Container */
+    /* ==========================================================================
+       GOOGLE V3 WIDE CARD CONTAINER (accounts.google.com/v3/signin)
+       ========================================================================== */
     .google-card-container {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 448px;
+      max-width: 1040px;
+      min-height: 420px;
       background: var(--g-card-bg);
       border: 1px solid var(--g-border-subtle);
       border-radius: 28px;
-      padding: 38px 40px;
       box-sizing: border-box;
       box-shadow: 0 1px 3px rgba(60,64,67,0.08), 0 10px 30px -4px rgba(60,64,67,0.06), 0 0 1px rgba(60,64,67,0.18);
       overflow: hidden;
@@ -111,7 +115,7 @@
     @keyframes cardMaterialSpring {
       0% {
         opacity: 0;
-        transform: translateY(32px) scale(0.96);
+        transform: translateY(28px) scale(0.97);
       }
       100% {
         opacity: 1;
@@ -163,6 +167,135 @@
       0%   { left: -100%; width: 80%; }
       50%  { left: 30%; width: 40%; }
       100% { left: 105%; width: 10%; }
+    }
+
+    /* ==========================================================================
+       GOOGLE V3 2-COLUMN SPLIT GRID
+       ========================================================================== */
+    .g-v3-layout {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 44px 48px;
+      box-sizing: border-box;
+      min-height: 400px;
+    }
+
+    /* LEFT COLUMN: BRANDING & CONTEXT */
+    .g-v3-left {
+      flex: 1 1 42%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .g-v3-left-top {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .g-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .g-wordmark-svg {
+      height: 26px;
+      width: 80px;
+      display: block;
+      transition: transform 0.22s ease;
+    }
+    .g-wordmark-svg:hover {
+      transform: scale(1.03);
+    }
+
+    .g-portal-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--g-text-secondary);
+      background: #f1f3f4;
+      padding: 3px 9px;
+      border-radius: 12px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .g-card-title {
+      font-size: 2.25rem;
+      font-weight: 400;
+      color: var(--g-text-primary);
+      margin: 18px 0 10px 0;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      font-family: 'Google Sans', var(--g-font);
+    }
+    .g-card-sub {
+      font-size: 1rem;
+      color: var(--g-text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .g-card-sub strong {
+      color: var(--g-text-primary);
+      font-weight: 500;
+    }
+
+    .g-v3-left-bottom {
+      margin-top: 36px;
+    }
+
+    .g-disclaimer-text {
+      font-size: 0.8rem;
+      color: var(--g-text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Dynamic Back Button in Left Column */
+    .g-v3-back-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: var(--g-blue);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 10px;
+      margin-left: -10px;
+      margin-bottom: 12px;
+      border-radius: 100px;
+      transition: background 0.18s ease;
+      width: fit-content;
+    }
+    .g-v3-back-btn:hover {
+      background: var(--g-blue-light);
+    }
+    .g-v3-back-btn.active {
+      display: inline-flex;
+    }
+
+    /* RIGHT COLUMN: INTERACTION PANE */
+    .g-v3-right {
+      flex: 1 1 52%;
+      max-width: 480px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Text Morph Animation for Mode Changes */
+    .anim-morph {
+      animation: textMorphIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes textMorphIn {
+      0%   { opacity: 0; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     /* --------------------------------------------------------------------------
@@ -260,91 +393,6 @@
     @keyframes slideOutToRight {
       from { opacity: 1; transform: translate3d(0, 0, 0); }
       to   { opacity: 0; transform: translate3d(24px, 0, 0); }
-    }
-
-    /* Text Morph Animation for Mode Changes */
-    .anim-morph {
-      animation: textMorphIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes textMorphIn {
-      0%   { opacity: 0; transform: translateY(4px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Google Card Header */
-    .g-card-header {
-      margin-bottom: 22px;
-    }
-    .g-header-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .g-logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .g-wordmark-svg {
-      height: 24px;
-      width: 74px;
-      display: block;
-      transition: transform 0.22s ease;
-    }
-    .g-wordmark-svg:hover {
-      transform: scale(1.03);
-    }
-    .g-back-btn {
-      background: transparent;
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--g-text-secondary);
-      transition: background 0.2s, transform 0.16s ease;
-      padding: 0;
-    }
-    .g-back-btn:hover {
-      background: #f1f3f4;
-      color: var(--g-text-primary);
-      transform: scale(1.08);
-    }
-    .g-back-btn:active {
-      transform: scale(0.92);
-    }
-    .g-portal-chip {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--g-text-secondary);
-      background: #f1f3f4;
-      padding: 3px 9px;
-      border-radius: 12px;
-      letter-spacing: 0.02em;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .g-card-title {
-      font-size: 1.5rem;
-      font-weight: 500;
-      color: var(--g-text-primary);
-      margin: 0 0 6px 0;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-    }
-    .g-card-sub {
-      font-size: 0.94rem;
-      color: var(--g-text-secondary);
-      margin: 0;
-      line-height: 1.4;
-    }
-    .g-card-sub strong {
-      color: var(--g-text-primary);
-      font-weight: 500;
     }
 
     /* --------------------------------------------------------------------------
@@ -522,15 +570,6 @@
       flex: 1;
     }
 
-    /* Notice text below account list */
-    .g-disclaimer-text {
-      font-size: 0.78rem;
-      color: var(--g-text-secondary);
-      line-height: 1.45;
-      margin-top: 14px;
-      margin-bottom: 20px;
-    }
-
     /* --------------------------------------------------------------------------
        MATERIAL 3 FLOATING LABEL INPUT FIELDS (Google Style)
        -------------------------------------------------------------------------- */
@@ -611,7 +650,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 18px;
+      margin-top: 22px;
     }
     .g-text-action-btn {
       color: var(--g-blue);
@@ -690,19 +729,44 @@
       text-decoration: underline;
     }
 
+    /* Demo Quick Creds Pills */
+    .g-demo-pill-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+    .g-demo-pill {
+      flex: 1;
+      padding: 6px 10px;
+      background: #f1f3f4;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      color: var(--g-text-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.18s;
+      border: 1px solid transparent;
+    }
+    .g-demo-pill:hover {
+      background: #e8eaed;
+      border-color: #dadce0;
+      color: var(--g-text-primary);
+    }
+
     /* --------------------------------------------------------------------------
        PAGE FOOTER (Google Standard: Language Selector & Help / Privacy / Terms)
        -------------------------------------------------------------------------- */
     .google-page-footer {
       width: 100%;
-      max-width: 448px;
+      max-width: 1040px;
       margin-top: 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 0.76rem;
       color: var(--g-text-secondary);
-      padding: 0 4px;
+      padding: 0 8px;
       box-sizing: border-box;
     }
     .g-lang-select {
@@ -732,29 +796,34 @@
       color: var(--g-text-primary);
     }
 
-    /* Demo Quick Creds Pills */
-    .g-demo-pill-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-      margin-bottom: 8px;
-    }
-    .g-demo-pill {
-      flex: 1;
-      padding: 6px 10px;
-      background: #f1f3f4;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      color: var(--g-text-secondary);
-      cursor: pointer;
-      text-align: center;
-      transition: background 0.18s;
-      border: 1px solid transparent;
-    }
-    .g-demo-pill:hover {
-      background: #e8eaed;
-      border-color: #dadce0;
-      color: var(--g-text-primary);
+    /* --------------------------------------------------------------------------
+       RESPONSIVE BREAKPOINTS (Desktop 2-column -> Mobile 1-column stacked)
+       -------------------------------------------------------------------------- */
+    @media (max-width: 840px) {
+      .google-card-container {
+        max-width: 448px;
+        min-height: auto;
+        border-radius: 24px;
+      }
+      .g-v3-layout {
+        flex-direction: column;
+        gap: 24px;
+        padding: 28px 24px;
+      }
+      .g-v3-left, .g-v3-right {
+        max-width: 100%;
+        flex: 1 1 100%;
+      }
+      .g-card-title {
+        font-size: 1.65rem;
+        margin: 12px 0 6px 0;
+      }
+      .g-v3-left-bottom {
+        display: none; /* Kept concise on mobile */
+      }
+      .google-page-footer {
+        max-width: 448px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -762,10 +831,13 @@
         border: none;
         box-shadow: none;
         background: transparent;
-        padding: 16px 8px;
+        border-radius: 0;
+      }
+      .g-v3-layout {
+        padding: 16px 4px;
       }
       .google-page-wrapper {
-        padding: 16px 8px;
+        padding: 16px 12px;
       }
     }
   </style>
@@ -781,52 +853,26 @@
       <div class="g-ambient-blob blob-bottom-right"></div>
     </div>
 
-    <!-- The Google Card -->
+    <!-- The Google Accounts v3 Card Container -->
     <div class="google-card-container">
       <!-- Top Indeterminate Progress Bar -->
       <div class="g-top-progress" id="g-top-loader" aria-hidden="true"></div>
 
-      <!-- Segmented Mode Switcher (Register or Login) -->
-      <div class="g-mode-switcher" role="tablist" aria-label="Authentication Mode">
-        <div class="g-slider-pill" id="g-slider-pill" style="<%= authMode === 'register' ? 'transform: translateX(100%);' : 'transform: translateX(0%);' %>"></div>
-        <button 
-          type="button" 
-          class="g-mode-tab <%= authMode === 'login' ? 'active' : '' %>" 
-          id="tab-mode-login" 
-          role="tab" 
-          aria-selected="<%= authMode === 'login' %>"
-          onclick="setAuthMode('login')"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          Sign In
-        </button>
-        <button 
-          type="button" 
-          class="g-mode-tab <%= authMode === 'register' ? 'active' : '' %>" 
-          id="tab-mode-register" 
-          role="tab" 
-          aria-selected="<%= authMode === 'register' %>"
-          onclick="setAuthMode('register')"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="8.5" cy="7" r="4"></circle>
-            <line x1="20" y1="8" x2="20" y2="14"></line>
-            <line x1="23" y1="11" x2="17" y2="11"></line>
-          </svg>
-          Register as Learner
-        </button>
-      </div>
+      <!-- Google v3 2-Column Grid -->
+      <div class="g-v3-layout">
+        
+        <!-- LEFT COLUMN: Brand, Title, Subtitle, Context & Back Action -->
+        <div class="g-v3-left">
+          <div class="g-v3-left-top">
+            <!-- Dynamic Back Button for Sub-Panes -->
+            <button type="button" class="g-v3-back-btn" id="g-v3-back-btn" onclick="showView('chooser', true)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Back to accounts</span>
+            </button>
 
-      <!-- ====================================================================
-           VIEW 1: GOOGLE ACCOUNT CHOOSER (Default view if accounts exist)
-           ==================================================================== -->
-      <div class="g-view-pane active" id="view-chooser">
-        <header class="g-card-header">
-          <div class="g-header-top-row">
             <div class="g-logo-wrap">
               <!-- Official Google colored wordmark SVG -->
               <svg class="g-wordmark-svg" viewBox="0 0 74 24" aria-label="Google">
@@ -837,207 +883,216 @@
                 <path fill="#34A853" d="M56.24 0v17.47h-2.62V0h2.62z"/>
                 <path fill="#EA4335" d="M68.85 11.39l2.09 1.39c-.68 1-2.31 2.72-5.11 2.72-3.48 0-6.08-2.69-6.08-6.24 0-3.71 2.63-6.26 5.78-6.26 3.21 0 4.79 2.59 5.3 3.99l.27.72-8.31 3.44c.64 1.25 1.63 1.91 3.04 1.91 1.41 0 2.37-.7 3.02-1.67zm-6.3-3.33l5.54-2.31c-.31-.78-1.25-1.33-2.35-1.33-1.42 0-2.45 1.25-2.45 3.64h-.74z"/>
               </svg>
+              <span class="g-portal-chip" id="portal-chip-text"><%= authMode === 'register' ? 'Learner Onboarding' : 'iGOT Karmayogi' %></span>
             </div>
-            <span class="g-portal-chip" id="portal-chip-text"><%= authMode === 'register' ? 'Learner Onboarding' : 'iGOT Karmayogi' %></span>
+
+            <h1 class="g-card-title" id="chooser-title"><%= authMode === 'register' ? 'Register with Google' : 'Choose an account' %></h1>
+            <p class="g-card-sub" id="chooser-sub"><%= authMode === 'register' ? 'Choose or enter your Google ID to set up qualifications on ' : 'to continue to ' %><strong>iGOT Karmayogi OSS</strong></p>
           </div>
-          <h1 class="g-card-title" id="chooser-title"><%= authMode === 'register' ? 'Register with Google' : 'Choose an account' %></h1>
-          <p class="g-card-sub" id="chooser-sub"><%= authMode === 'register' ? 'Choose or enter your Google ID to set up qualifications on ' : 'to continue to ' %><strong>iGOT Karmayogi OSS</strong></p>
-        </header>
 
-        <!-- Flash messages -->
-        <%- include('../partials/flash') %>
+          <div class="g-v3-left-bottom">
+            <div class="g-disclaimer-text" id="chooser-disclaimer">
+              <% if (authMode === 'register') { %>
+                Selecting your Google account verifies your identity. Next, you will be prompted to enter your civil service qualifications.
+              <% } else { %>
+                To continue, Google will verify your identity with iGOT Karmayogi as an official <strong>Learner ID</strong>.
+              <% } %>
+            </div>
+          </div>
+        </div>
 
-        <!-- Account List -->
-        <div class="g-account-list" role="list">
-          <% if (typeof existingAccounts !== 'undefined' && existingAccounts.length > 0) { %>
-            <% existingAccounts.forEach(function(acc, idx) { %>
-              <div 
-                class="g-account-row" 
-                role="button" 
-                tabindex="0"
-                style="--acc-idx: <%= idx %>;"
-                onclick="submitGoogleUser('<%= acc.email %>', '<%= acc.name %>')"
-                onkeydown="if(event.key==='Enter'||event.key===' ')submitGoogleUser('<%= acc.email %>', '<%= acc.name %>')"
-                title="Continue as <%= acc.name %> (<%= acc.email %>)"
-              >
-                <div class="g-acc-left-bar"></div>
-                <% if (acc.avatarUrl) { %>
-                  <img src="<%= acc.avatarUrl %>" alt="<%= acc.name %>" class="g-avatar-circle" referrerpolicy="no-referrer" />
-                <% } else { %>
-                  <div class="g-avatar-circle">
-                    <%= acc.initials || 'GL' %>
+        <!-- RIGHT COLUMN: Interaction Panes (Mode Switcher, Accounts & Inputs) -->
+        <div class="g-v3-right">
+          
+          <!-- Segmented Mode Switcher (Register or Login) -->
+          <div class="g-mode-switcher" role="tablist" aria-label="Authentication Mode">
+            <div class="g-slider-pill" id="g-slider-pill" style="<%= authMode === 'register' ? 'transform: translateX(100%);' : 'transform: translateX(0%);' %>"></div>
+            <button 
+              type="button" 
+              class="g-mode-tab <%= authMode === 'login' ? 'active' : '' %>" 
+              id="tab-mode-login" 
+              role="tab" 
+              aria-selected="<%= authMode === 'login' %>"
+              onclick="setAuthMode('login')"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Sign In
+            </button>
+            <button 
+              type="button" 
+              class="g-mode-tab <%= authMode === 'register' ? 'active' : '' %>" 
+              id="tab-mode-register" 
+              role="tab" 
+              aria-selected="<%= authMode === 'register' %>"
+              onclick="setAuthMode('register')"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <line x1="20" y1="8" x2="20" y2="14"></line>
+                <line x1="23" y1="11" x2="17" y2="11"></line>
+              </svg>
+              Register as Learner
+            </button>
+          </div>
+
+          <!-- Flash messages -->
+          <%- include('../partials/flash') %>
+
+          <!-- ====================================================================
+               VIEW 1: GOOGLE ACCOUNT CHOOSER (Default view if accounts exist)
+               ==================================================================== -->
+          <div class="g-view-pane active" id="view-chooser">
+            <div class="g-account-list" role="list">
+              <% if (typeof existingAccounts !== 'undefined' && existingAccounts.length > 0) { %>
+                <% existingAccounts.forEach(function(acc, idx) { %>
+                  <div 
+                    class="g-account-row" 
+                    role="button" 
+                    tabindex="0"
+                    style="--acc-idx: <%= idx %>;"
+                    onclick="submitGoogleUser('<%= acc.email %>', '<%= acc.name %>')"
+                    onkeydown="if(event.key==='Enter'||event.key===' ')submitGoogleUser('<%= acc.email %>', '<%= acc.name %>')"
+                    title="Continue as <%= acc.name %> (<%= acc.email %>)"
+                  >
+                    <div class="g-acc-left-bar"></div>
+                    <% if (acc.avatarUrl) { %>
+                      <img src="<%= acc.avatarUrl %>" alt="<%= acc.name %>" class="g-avatar-circle" referrerpolicy="no-referrer" />
+                    <% } else { %>
+                      <div class="g-avatar-circle">
+                        <%= acc.initials || 'GL' %>
+                      </div>
+                    <% } %>
+                    <div class="g-account-meta">
+                      <div class="g-acc-name"><%= acc.name %></div>
+                      <div class="g-acc-email"><%= acc.email %></div>
+                    </div>
+                    <div style="display:inline-flex; align-items:center; gap:8px;">
+                      <span class="g-acc-badge mode-acc-badge"><%= authMode === 'register' ? 'Register ID' : 'Learner' %></span>
+                      <span class="g-acc-chevron" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                      </span>
+                    </div>
                   </div>
-                <% } %>
-                <div class="g-account-meta">
-                  <div class="g-acc-name"><%= acc.name %></div>
-                  <div class="g-acc-email"><%= acc.email %></div>
+                <% }); %>
+              <% } %>
+
+              <!-- Use another account row -->
+              <div 
+                class="g-use-another-row" 
+                role="button" 
+                tabindex="0" 
+                onclick="showView('email')"
+                onkeydown="if(event.key==='Enter'||event.key===' ')showView('email')"
+              >
+                <div class="g-icon-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                  </svg>
                 </div>
-                <div style="display:inline-flex; align-items:center; gap:8px;">
-                  <span class="g-acc-badge mode-acc-badge"><%= authMode === 'register' ? 'Register ID' : 'Learner' %></span>
-                  <span class="g-acc-chevron" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                  </span>
+                <div class="g-use-another-text">Use another account</div>
+              </div>
+            </div>
+
+            <!-- Switch to official password / admin login -->
+            <div class="g-switch-admin-wrap">
+              <a href="javascript:void(0)" onclick="showView('admin')" class="g-switch-admin-link">
+                Sign in with official administrator password
+              </a>
+            </div>
+          </div>
+
+          <!-- ====================================================================
+               VIEW 2: GOOGLE SIGN IN EMAIL INPUT (The Iconic Single-Field Step)
+               ==================================================================== -->
+          <div class="g-view-pane" id="view-email">
+            <form action="/auth/google" method="POST" id="google-email-form" onsubmit="startLoader()">
+              <input type="hidden" name="authMode" id="email-auth-mode" value="<%= authMode %>" />
+
+              <!-- Material 3 Floating Label Input -->
+              <div class="g-field-group">
+                <input 
+                  type="email" 
+                  id="googleEmailField" 
+                  name="googleEmail" 
+                  class="g-field-input" 
+                  placeholder=" " 
+                  required 
+                  autocomplete="email" 
+                />
+                <label for="googleEmailField" class="g-floating-label">Email or phone</label>
+              </div>
+
+              <a href="#" onclick="alert('Enter any personal or official Google account address to access your civil service learner portal.'); return false;" class="g-link-blue">
+                Forgot email?
+              </a>
+
+              <div class="g-guest-notice">
+                Not your computer? Use Guest mode to sign in privately. <a href="#" onclick="alert('Guest mode signs you in without persisting cookies on this terminal.'); return false;">Learn more</a>
+              </div>
+
+              <div class="g-card-actions">
+                <button type="button" class="g-text-action-btn" id="email-switch-mode-btn" onclick="toggleAuthMode()">
+                  <%= authMode === 'register' ? 'Sign in instead' : 'Create account' %>
+                </button>
+                <button type="submit" class="g-btn-next">Next</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ====================================================================
+               VIEW 3: ADMIN / OFFICIAL CREDENTIALS
+               ==================================================================== -->
+          <div class="g-view-pane" id="view-admin">
+            <form action="/login" method="POST" onsubmit="startLoader()">
+              <div class="g-field-group">
+                <input 
+                  type="email" 
+                  id="adminEmailField" 
+                  name="email" 
+                  class="g-field-input" 
+                  placeholder=" " 
+                  required 
+                  autocomplete="username" 
+                />
+                <label for="adminEmailField" class="g-floating-label">Official email address</label>
+              </div>
+
+              <div class="g-field-group">
+                <input 
+                  type="password" 
+                  id="adminPasswordField" 
+                  name="password" 
+                  class="g-field-input" 
+                  placeholder=" " 
+                  required 
+                  autocomplete="current-password" 
+                />
+                <label for="adminPasswordField" class="g-floating-label">Enter your password</label>
+              </div>
+
+              <!-- Quick Fill Demo Pills -->
+              <div class="g-demo-pill-row">
+                <div class="g-demo-pill" onclick="fillAdmin('admin@ossi.gov.in', 'admin123')">
+                  Admin (admin@ossi.gov.in)
+                </div>
+                <div class="g-demo-pill" onclick="fillAdmin('learner@ossi.gov.in', 'learner123')">
+                  Learner (learner@ossi.gov.in)
                 </div>
               </div>
-            <% }); %>
-          <% } %>
 
-          <!-- Use another account row -->
-          <div 
-            class="g-use-another-row" 
-            role="button" 
-            tabindex="0" 
-            onclick="showView('email')"
-            onkeydown="if(event.key==='Enter'||event.key===' ')showView('email')"
-          >
-            <div class="g-icon-circle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-              </svg>
-            </div>
-            <div class="g-use-another-text">Use another account</div>
+              <div class="g-card-actions" style="margin-top: 24px;">
+                <button type="button" class="g-text-action-btn" onclick="showView('chooser', true)">Google Sign In</button>
+                <button type="submit" class="g-btn-next">Sign In</button>
+              </div>
+            </form>
           </div>
         </div>
-
-        <div class="g-disclaimer-text" id="chooser-disclaimer">
-          <% if (authMode === 'register') { %>
-            Selecting your Google account verifies your identity. Next, you will be prompted to enter your civil service qualifications.
-          <% } else { %>
-            To continue, Google will verify your identity with iGOT Karmayogi as an official <strong>Learner ID</strong>.
-          <% } %>
-        </div>
-
-        <!-- Switch to official password / admin login -->
-        <div class="g-switch-admin-wrap">
-          <a href="javascript:void(0)" onclick="showView('admin')" class="g-switch-admin-link">
-            Sign in with official administrator password
-          </a>
-        </div>
-      </div>
-
-      <!-- ====================================================================
-           VIEW 2: GOOGLE SIGN IN EMAIL INPUT (The Iconic Single-Field Step)
-           ==================================================================== -->
-      <div class="g-view-pane" id="view-email">
-        <header class="g-card-header">
-          <div class="g-header-top-row">
-            <button type="button" class="g-back-btn" onclick="showView('chooser', true)" title="Back to account chooser">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-            </button>
-            <div class="g-logo-wrap">
-              <svg class="g-wordmark-svg" viewBox="0 0 74 24" aria-label="Google">
-                <path fill="#4285F4" d="M9.24 8.19v2.46h5.88c-.18 1.34-.7 2.37-1.57 3.24-.98.98-2.52 2.05-5.31 2.05-4.27 0-7.66-3.48-7.66-7.75s3.39-7.75 7.66-7.75c2.31 0 4.02.91 5.27 2.1l1.74-1.74C13.57.86 11.66 0 8.24 0 3.77 0 0 3.77 0 8.24s3.77 8.24 8.24 8.24c2.42 0 4.25-.8 5.68-2.28 1.48-1.48 1.95-3.55 1.95-5.22 0-.52-.04-1.02-.12-1.46H8.24z"/>
-                <path fill="#EA4335" d="M25.75 8.24c0 3.63-2.73 6.24-6.24 6.24s-6.24-2.61-6.24-6.24c0-3.63 2.73-6.24 6.24-6.24s6.24 2.61 6.24 6.24zm-2.73 0c0-2.26-1.63-3.79-3.51-3.79s-3.51 1.53-3.51 3.79c0 2.24 1.63 3.79 3.51 3.79s3.51-1.55 3.51-3.79z"/>
-                <path fill="#FBBC05" d="M39.24 8.24c0 3.63-2.73 6.24-6.24 6.24s-6.24-2.61-6.24-6.24c0-3.63 2.73-6.24 6.24-6.24s6.24 2.61 6.24 6.24zm-2.73 0c0-2.26-1.63-3.79-3.51-3.79s-3.51 1.53-3.51 3.79c0 2.24 1.63 3.79 3.51 3.79s3.51-1.55 3.51-3.79z"/>
-                <path fill="#4285F4" d="M52.24 2.45v11.45c0 4.71-2.77 6.64-6.05 6.64-3.08 0-4.94-2.07-5.64-3.77l2.39-1c.5 1.19 1.72 2.57 3.25 2.57 2.12 0 3.43-1.31 3.43-3.77v-.92h-.1c-.63.78-1.84 1.46-3.37 1.46-3.19 0-6.1-2.79-6.1-6.26 0-3.5 2.91-6.24 6.1-6.24 1.53 0 2.74.68 3.37 1.44h.1V2.45h2.62zm-2.52 5.81c0-2.24-1.51-3.79-3.41-3.79-1.92 0-3.43 1.55-3.43 3.79 0 2.22 1.51 3.77 3.43 3.77 1.9 0 3.41-1.55 3.41-3.77z"/>
-                <path fill="#34A853" d="M56.24 0v17.47h-2.62V0h2.62z"/>
-                <path fill="#EA4335" d="M68.85 11.39l2.09 1.39c-.68 1-2.31 2.72-5.11 2.72-3.48 0-6.08-2.69-6.08-6.24 0-3.71 2.63-6.26 5.78-6.26 3.21 0 4.79 2.59 5.3 3.99l.27.72-8.31 3.44c.64 1.25 1.63 1.91 3.04 1.91 1.41 0 2.37-.7 3.02-1.67zm-6.3-3.33l5.54-2.31c-.31-.78-1.25-1.33-2.35-1.33-1.42 0-2.45 1.25-2.45 3.64h-.74z"/>
-              </svg>
-            </div>
-          </div>
-          <h1 class="g-card-title" id="email-title"><%= authMode === 'register' ? 'Register with Google' : 'Sign in' %></h1>
-          <p class="g-card-sub" id="email-sub"><%= authMode === 'register' ? 'Enter your Google / Gmail ID to set up qualifications on ' : 'with your Google Account to continue to ' %><strong>iGOT Karmayogi</strong></p>
-        </header>
-
-        <form action="/auth/google" method="POST" id="google-email-form" onsubmit="startLoader()">
-          <input type="hidden" name="authMode" id="email-auth-mode" value="<%= authMode %>" />
-
-          <!-- Material 3 Floating Label Input -->
-          <div class="g-field-group">
-            <input 
-              type="email" 
-              id="googleEmailField" 
-              name="googleEmail" 
-              class="g-field-input" 
-              placeholder=" " 
-              required 
-              autocomplete="email" 
-            />
-            <label for="googleEmailField" class="g-floating-label">Email or phone</label>
-          </div>
-
-          <a href="#" onclick="alert('Enter any personal or official Google account address to access your civil service learner portal.'); return false;" class="g-link-blue">
-            Forgot email?
-          </a>
-
-          <div class="g-guest-notice">
-            Not your computer? Use Guest mode to sign in privately. <a href="#" onclick="alert('Guest mode signs you in without persisting cookies on this terminal.'); return false;">Learn more</a>
-          </div>
-
-          <div class="g-card-actions">
-            <button type="button" class="g-text-action-btn" id="email-switch-mode-btn" onclick="toggleAuthMode()">
-              <%= authMode === 'register' ? 'Sign in instead' : 'Create account' %>
-            </button>
-            <button type="submit" class="g-btn-next">Next</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- ====================================================================
-           VIEW 3: ADMIN / OFFICIAL CREDENTIALS
-           ==================================================================== -->
-      <div class="g-view-pane" id="view-admin">
-        <header class="g-card-header">
-          <div class="g-header-top-row">
-            <button type="button" class="g-back-btn" onclick="showView('chooser', true)" title="Back to Google Accounts">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-            </button>
-            <span class="g-portal-chip">Official System</span>
-          </div>
-          <h1 class="g-card-title">Official Sign In</h1>
-          <p class="g-card-sub">Sign in with administrator email and password</p>
-        </header>
-
-        <form action="/login" method="POST" onsubmit="startLoader()">
-          <div class="g-field-group">
-            <input 
-              type="email" 
-              id="adminEmailField" 
-              name="email" 
-              class="g-field-input" 
-              placeholder=" " 
-              required 
-              autocomplete="username" 
-            />
-            <label for="adminEmailField" class="g-floating-label">Official email address</label>
-          </div>
-
-          <div class="g-field-group">
-            <input 
-              type="password" 
-              id="adminPasswordField" 
-              name="password" 
-              class="g-field-input" 
-              placeholder=" " 
-              required 
-              autocomplete="current-password" 
-            />
-            <label for="adminPasswordField" class="g-floating-label">Enter your password</label>
-          </div>
-
-          <!-- Quick Fill Demo Pills -->
-          <div class="g-demo-pill-row">
-            <div class="g-demo-pill" onclick="fillAdmin('admin@ossi.gov.in', 'admin123')">
-              Admin (admin@ossi.gov.in)
-            </div>
-            <div class="g-demo-pill" onclick="fillAdmin('learner@ossi.gov.in', 'learner123')">
-              Learner (learner@ossi.gov.in)
-            </div>
-          </div>
-
-          <div class="g-card-actions" style="margin-top: 24px;">
-            <button type="button" class="g-text-action-btn" onclick="showView('chooser', true)">Google Sign In</button>
-            <button type="submit" class="g-btn-next">Sign In</button>
-          </div>
-        </form>
       </div>
     </div>
 
@@ -1068,6 +1123,7 @@
   <!-- Interactive JavaScript -->
   <script>
     let currentAuthMode = '<%= typeof authMode !== "undefined" ? authMode : "login" %>';
+    let currentActiveView = 'chooser';
     let isTransitioning = false;
 
     // Segmented Mode Switcher with Smooth Slider Pill & Text Morph
@@ -1081,8 +1137,6 @@
       const chooserTitle = document.getElementById('chooser-title');
       const chooserSub = document.getElementById('chooser-sub');
       const chooserDisclaimer = document.getElementById('chooser-disclaimer');
-      const emailTitle = document.getElementById('email-title');
-      const emailSub = document.getElementById('email-sub');
       const emailAuthMode = document.getElementById('email-auth-mode');
       const fastAuthMode = document.getElementById('fast-auth-mode');
       const switchModeBtn = document.getElementById('email-switch-mode-btn');
@@ -1095,7 +1149,7 @@
       }
 
       // Add gentle text morph effect
-      [chooserTitle, chooserSub, chooserDisclaimer, emailTitle, emailSub, portalChip].forEach(el => {
+      [chooserTitle, chooserSub, chooserDisclaimer, portalChip].forEach(el => {
         if (el) {
           el.classList.remove('anim-morph');
           void el.offsetWidth;
@@ -1114,11 +1168,14 @@
         }
 
         if (portalChip) portalChip.textContent = 'Learner Onboarding';
-        if (chooserTitle) chooserTitle.textContent = 'Register with Google';
-        if (chooserSub) chooserSub.innerHTML = 'Choose or enter your Google ID to set up qualifications on <strong>iGOT Karmayogi OSS</strong>';
+        if (currentActiveView === 'chooser') {
+          if (chooserTitle) chooserTitle.textContent = 'Register with Google';
+          if (chooserSub) chooserSub.innerHTML = 'Choose or enter your Google ID to set up qualifications on <strong>iGOT Karmayogi OSS</strong>';
+        } else if (currentActiveView === 'email') {
+          if (chooserTitle) chooserTitle.textContent = 'Register with Google';
+          if (chooserSub) chooserSub.innerHTML = 'Enter your Google / Gmail ID to set up qualifications on <strong>iGOT Karmayogi</strong>';
+        }
         if (chooserDisclaimer) chooserDisclaimer.innerHTML = 'Selecting your Google account verifies your identity. Next, you will be prompted to enter your civil service qualifications.';
-        if (emailTitle) emailTitle.textContent = 'Register with Google';
-        if (emailSub) emailSub.innerHTML = 'Enter your Google / Gmail ID to set up qualifications on <strong>iGOT Karmayogi</strong>';
         if (switchModeBtn) switchModeBtn.textContent = 'Sign in instead';
         modeBadges.forEach(b => b.textContent = 'Register ID');
       } else {
@@ -1132,11 +1189,14 @@
         }
 
         if (portalChip) portalChip.textContent = 'iGOT Karmayogi';
-        if (chooserTitle) chooserTitle.textContent = 'Choose an account';
-        if (chooserSub) chooserSub.innerHTML = 'to continue to <strong>iGOT Karmayogi OSS</strong>';
+        if (currentActiveView === 'chooser') {
+          if (chooserTitle) chooserTitle.textContent = 'Choose an account';
+          if (chooserSub) chooserSub.innerHTML = 'to continue to <strong>iGOT Karmayogi OSS</strong>';
+        } else if (currentActiveView === 'email') {
+          if (chooserTitle) chooserTitle.textContent = 'Sign in';
+          if (chooserSub) chooserSub.innerHTML = 'with your Google Account to continue to <strong>iGOT Karmayogi</strong>';
+        }
         if (chooserDisclaimer) chooserDisclaimer.innerHTML = 'To continue, Google will verify your identity with iGOT Karmayogi as an official <strong>Learner ID</strong>.';
-        if (emailTitle) emailTitle.textContent = 'Sign in';
-        if (emailSub) emailSub.innerHTML = 'with your Google Account to continue to <strong>iGOT Karmayogi</strong>';
         if (switchModeBtn) switchModeBtn.textContent = 'Create account';
         modeBadges.forEach(b => b.textContent = 'Learner');
       }
@@ -1155,17 +1215,49 @@
       setAuthMode(currentAuthMode === 'register' ? 'login' : 'register');
     }
 
-    // Directional View Transitions with 60fps GPU acceleration
+    // Directional View Transitions with 60fps GPU acceleration & Left-column sync
     function showView(targetName, isBack = false) {
       if (isTransitioning) return;
       const targetPane = document.getElementById('view-' + targetName);
       const currentPane = document.querySelector('.g-view-pane.active');
+      const backBtn = document.getElementById('g-v3-back-btn');
+      const chooserTitle = document.getElementById('chooser-title');
+      const chooserSub = document.getElementById('chooser-sub');
 
       if (!targetPane || currentPane === targetPane) return;
 
       isTransitioning = true;
+      currentActiveView = targetName;
       const outClass = isBack ? 'pane-slide-out-right' : 'pane-slide-out-left';
       const inClass = isBack ? 'pane-slide-in-left' : 'pane-slide-in-right';
+
+      // Update Left-column titles and back button visibility
+      if (backBtn) {
+        if (targetName === 'chooser') {
+          backBtn.classList.remove('active');
+        } else {
+          backBtn.classList.add('active');
+        }
+      }
+
+      [chooserTitle, chooserSub].forEach(el => {
+        if (el) {
+          el.classList.remove('anim-morph');
+          void el.offsetWidth;
+          el.classList.add('anim-morph');
+        }
+      });
+
+      if (targetName === 'chooser') {
+        if (chooserTitle) chooserTitle.textContent = currentAuthMode === 'register' ? 'Register with Google' : 'Choose an account';
+        if (chooserSub) chooserSub.innerHTML = currentAuthMode === 'register' ? 'Choose or enter your Google ID to set up qualifications on <strong>iGOT Karmayogi OSS</strong>' : 'to continue to <strong>iGOT Karmayogi OSS</strong>';
+      } else if (targetName === 'email') {
+        if (chooserTitle) chooserTitle.textContent = currentAuthMode === 'register' ? 'Register with Google' : 'Sign in';
+        if (chooserSub) chooserSub.innerHTML = currentAuthMode === 'register' ? 'Enter your Google / Gmail ID to set up qualifications on <strong>iGOT Karmayogi</strong>' : 'with your Google Account to continue to <strong>iGOT Karmayogi</strong>';
+      } else if (targetName === 'admin') {
+        if (chooserTitle) chooserTitle.textContent = 'Official Sign In';
+        if (chooserSub) chooserSub.innerHTML = 'Sign in with administrator email and password to access the portal';
+      }
 
       // Setup target pane
       targetPane.classList.add('active', inClass);
@@ -1222,9 +1314,9 @@
           const diameter = Math.max(btn.clientWidth, btn.clientHeight);
           const radius = diameter / 2;
           const rect = btn.getBoundingClientRect();
-          circle.style.width = circle.style.height = `${diameter}px`;
-          circle.style.left = `${e.clientX - rect.left - radius}px`;
-          circle.style.top = `${e.clientY - rect.top - radius}px`;
+          circle.style.width = circle.style.height = diameter + 'px';
+          circle.style.left = (e.clientX - rect.left - radius) + 'px';
+          circle.style.top = (e.clientY - rect.top - radius) + 'px';
           circle.classList.add('g-ripple-wave');
           const existingRipple = btn.querySelector('.g-ripple-wave');
           if (existingRipple) existingRipple.remove();
@@ -1235,4 +1327,3 @@
   </script>
 </body>
 </html>
-
