@@ -24,16 +24,22 @@ It also provides assessment generation, learner dashboards, and administrative i
 - Evaluates employee competencies across multiple domains.
 - Identifies differences between current and target skill levels.
 - Uses role-based competency profiles.
+- <img width="1916" height="873" alt="image" src="https://github.com/user-attachments/assets/517f3034-d08e-4a94-b864-ccd82a5a772a" />
+
 
 ### 2. Intelligent Course Recommendations
 - Recommends courses based on identified skill gaps.
 - Categorizes recommendations by learning level.
 - Matches courses with relevant competency domains.
+- <img width="1918" height="871" alt="image" src="https://github.com/user-attachments/assets/37089bf0-e0d9-4deb-9fa9-a97c0c526b6d" />
+
 
 ### 3. AI-Assisted Assessment Generator
 - Generates multiple-choice questions from supplied learning materials.
 - Provides four answer options and explanations.
 - Validates generated questions before saving assessments.
+- <img width="1912" height="876" alt="image" src="https://github.com/user-attachments/assets/ac39dd2b-8d6c-4fac-99fd-6e9f364180fe" />
+
 
 ### 4. Learner Dashboard
 - Displays competency scores and identified skill gaps.
@@ -44,6 +50,8 @@ It also provides assessment generation, learner dashboards, and administrative i
 - Displays workforce competency statistics.
 - Highlights areas with significant skill gaps.
 - Provides training and course completion insights.
+- <img width="1918" height="876" alt="image" src="https://github.com/user-attachments/assets/267e43aa-df29-4c82-9af4-fea23726f70d" />
+
 
 ### 6. User Authentication
 - Supports learner and administrator roles.
